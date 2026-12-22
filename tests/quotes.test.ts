@@ -30,6 +30,27 @@ describe("filling in the form", () => {
     const q: Quote = { ...read("transformer"), finalPriceCents: 700_000, confirmed: ["widthM"], reply: { kind: "price", subject: "", body: "old", basedOn: "" } };
     expect(applyReading(q, q.reading!, pastJobs)).toMatchObject({ finalPriceCents: null, confirmed: [], reply: null });
   });
+  it("never overwrites what a person typed while the AI was reading", () => {
+    const before = sample("transformer");
+    const reading = read("transformer").reading!;
+    const typed: Quote = { ...before, details: { ...before.details, cargo: "old transformer", size: { ...before.details.size, widthM: 4.9, heightM: 3.4 } }, pricing: { ...before.pricing, loadedKm: 470, escorts: 3 } };
+    const q = applyReading(typed, reading, pastJobs);
+    expect(q.details).toMatchObject({ cargo: "old transformer", company: "Pellworth Power", size: { lengthM: 8.2, widthM: 4.9, heightM: 3.4, weightKg: 60_000 } });
+    expect(q.pricing).toMatchObject({ loadedKm: 470, escorts: 3 });
+    expect(["cargo", "widthM", "heightM", "lengthM"].map((k) => detailState(q, k as "cargo"))).toEqual(["typed", "typed", "typed", "found"]);
+  });
+  it("reading again replaces the AI's own old answers, but not what a person corrected", () => {
+    const first = read("transformer");
+    const corrected: Quote = { ...first, details: { ...first.details, delivery: "Timmins, ON", size: { ...first.details.size, heightM: 3.4 } } };
+    const second = { ...first.reading!, lengthM: { ...first.reading!.lengthM, value: 8.6 }, cargo: { ...first.reading!.cargo, value: "power transformer" } };
+    const q = applyReading(corrected, second, pastJobs);
+    expect(q.details).toMatchObject({ cargo: "power transformer", delivery: "Timmins, ON", size: { lengthM: 8.6, widthM: 4.7, heightM: 3.4 } });
+  });
+  it("fills in the distance of a known route, also when a person typed the route", () => {
+    const before = sample("transformer");
+    const typed: Quote = { ...before, details: { ...before.details, pickup: "Hamilton, ON", delivery: "Sudbury, ON" } };
+    expect(applyReading(typed, read("transformer").reading!, pastJobs).pricing.loadedKm).toBe(450);
+  });
   it("every sample email's answer passes the checks and gives a quote that can be saved", () => {
     for (const { id } of sampleQuotes()) expect(quoteSchema.safeParse(read(id.slice(7))).success, id).toBe(true);
   });

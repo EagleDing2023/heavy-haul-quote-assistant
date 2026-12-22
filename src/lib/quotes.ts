@@ -1,7 +1,7 @@
 // Everything that happens to a quote after the email arrives: filling in the form, what still needs a person, follow-ups.
 import { knownDistance } from "./pastJobs.ts";
 import type { QuoteResult } from "./quote.ts";
-import { EMPTY_DETAILS, EMPTY_PRICING, type Cargo, type Details, type Email, type Finding, type PastJob, type Quote, type Reading } from "./types.ts";
+import { EMPTY_DETAILS, EMPTY_PRICING, type Details, type Email, type PastJob, type Quote, type Reading } from "./types.ts";
 
 export const SIZE_KEYS = ["lengthM", "widthM", "heightM", "weightKg"] as const;
 export const WORD_KEYS = ["cargo", "pickup", "delivery", "readyDate", "loading", "contactName", "company", "phone"] as const;
@@ -24,16 +24,21 @@ export function newQuote(id: string, email: Email, now: Date): Quote {
   };
 }
 
-/** Copies the checked answers into the form. Runs again if someone asks the AI to read the email again. */
+/** Copies the checked answers into the form. What a person typed always wins, also when they typed it while the AI was still reading. */
 export function applyReading(quote: Quote, reading: Reading, pastJobs: PastJob[]): Quote {
-  const text = (f: Finding<string>) => f.value ?? "";
-  const size: Cargo = { lengthM: reading.lengthM.value, widthM: reading.widthM.value, heightM: reading.heightM.value, weightKg: reading.weightKg.value };
+  const typed = (key: DetailKey) => detailState(quote, key) === "typed";
+  const word = (key: WordKey) => (typed(key) ? quote.details[key] : (reading[key].value ?? ""));
+  const size = (key: SizeKey) => (typed(key) ? quote.details.size[key] : reading[key].value);
   const details: Details = {
-    contactName: text(reading.contactName) || quote.email.fromName, company: text(reading.company), phone: text(reading.phone),
-    pickup: text(reading.pickup), delivery: text(reading.delivery), readyDate: text(reading.readyDate), cargo: text(reading.cargo), loading: text(reading.loading), size,
+    contactName: word("contactName") || quote.email.fromName, company: word("company"), phone: word("phone"),
+    pickup: word("pickup"), delivery: word("delivery"), readyDate: word("readyDate"), cargo: word("cargo"), loading: word("loading"),
+    size: { lengthM: size("lengthM"), widthM: size("widthM"), heightM: size("heightM"), weightKg: size("weightKg") },
   };
-  const known = knownDistance(details.pickup, details.delivery, pastJobs);
-  return { ...quote, reading, details, confirmed: [], pricing: { ...EMPTY_PRICING, loadedKm: known?.km ?? null }, finalPriceCents: null, reply: null };
+  const known = ({ pickup, delivery }: Details) => knownDistance(pickup, delivery, pastJobs)?.km ?? null;
+  const { loadedKm } = quote.pricing;
+  // A distance that didn't come from the past jobs was typed in.
+  const pricing = { ...quote.pricing, loadedKm: loadedKm === null || loadedKm === known(quote.details) ? known(details) : loadedKm };
+  return { ...quote, reading, details, confirmed: [], pricing, finalPriceCents: null, reply: null };
 }
 
 export const detailValue = (details: Details, key: DetailKey): string | number | null =>

@@ -1,7 +1,7 @@
 // With an AI and a mailbox connected. These share one mailbox, so they run one after another.
 import { HELPERS } from "./addresses.ts";
 import { SAMPLE_EMAILS } from "../src/data/sampleEmails.ts";
-import { answer, box, expect, test } from "./use-app.ts";
+import { answer, box, expect, test, typeInto } from "./use-app.ts";
 
 test.describe.configure({ mode: "serial" });
 
@@ -54,6 +54,25 @@ test("opening a sample email costs nothing, until someone asks to read it live",
   await expect(page.getByText("Read by pretend-model")).toBeVisible();
   await expect(page.getByRole("button", { name: "Read again" })).toBeVisible();
   expect(calls).toBe(1);
+});
+
+test("typing while the AI is still reading is never lost", async ({ page }) => {
+  let answerNow = () => {};
+  const waiting = new Promise<void>((done) => (answerNow = done));
+  await page.route("**/api/read-email", async (route) => { await waiting; await route.continue(); });
+  await page.goto("/");
+  await page.getByRole("button", { name: "New quote" }).click();
+  await page.getByLabel("Paste the customer's email").fill(transformer.body);
+  await page.getByRole("button", { name: "Read this email" }).click();
+  await typeInto(page, "Height", "3.4 m");
+  await typeInto(page, "Width", "4.9 m");
+  await box(page, "Distance with the load").fill("470");
+  await box(page, "Company").pressSequentially("Pell"); // still typing here when the answer comes
+  await expect(page.getByText("Reading the email…").first()).toBeVisible();
+  answerNow();
+  await expect(page.getByText("Read by pretend-model")).toBeVisible();
+  await box(page, "Company").pressSequentially("worth");
+  for (const [name, value] of [["Height", "3.40 m"], ["Width", "4.90 m"], ["Distance with the load", "470"], ["Company", "Pellworth"], ["Length", "8.20 m"], ["Weight", "60,000 kg"]] as const) await expect(box(page, name)).toHaveValue(value);
 });
 
 test("one failed status check doesn't switch the AI off", async ({ page }) => {
