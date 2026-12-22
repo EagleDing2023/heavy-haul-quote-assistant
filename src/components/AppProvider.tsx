@@ -3,9 +3,10 @@
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { AiStatus } from "../lib/aiStatus.ts";
 import { applyReading } from "../lib/quotes.ts";
-import { SAMPLE_PREFIX, type AppData } from "../lib/store/appData.ts";
+import { merge, SAMPLE_PREFIX, type AppData } from "../lib/store/appData.ts";
 import { browserStore, type Store } from "../lib/store/store.ts";
 import { readingSchema, type Quote, type Reading } from "../lib/types.ts";
+import { list } from "./ui.tsx";
 
 export interface ServerStatus {
   ai: AiStatus;
@@ -65,15 +66,15 @@ export function AppProvider({ children, store: givenStore, headers, loading }: {
   const toast = useCallback((message: string, undo?: () => void) => {
     const id = Date.now() + Math.random();
     setToasts((all) => [...all.slice(-2), { id, message, undo }]);
-    setTimeout(() => setToasts((all) => all.filter((t) => t.id !== id)), undo ? 9_000 : 5_000);
+    setTimeout(() => setToasts((all) => all.filter((t) => t.id !== id)), Math.max(undo ? 9_000 : 5_000, message.length * 90));
   }, []);
 
-  const load = useCallback(async (dropMyChanges = false) => {
+  const load = useCallback(async () => {
     const before = latest.current;
     try {
       const loaded = await store.load();
       // Someone typed while this was loading. Keep their work. The next look picks up the rest.
-      if (latest.current !== before && !dropMyChanges) return;
+      if (latest.current !== before) return;
       saved.current = loaded.data;
       latest.current = loaded.data;
       setData(loaded.data);
@@ -87,13 +88,20 @@ export function AppProvider({ children, store: givenStore, headers, loading }: {
     // One save at a time, so an older version can never overwrite a newer one.
     if (saving.current) return;
     saving.current = true;
+    let clashes = 0;
     while (saved.current !== null && latest.current !== null && saved.current !== latest.current) {
       const [before, after] = [saved.current, latest.current];
       const result = await store.save(before, after).catch(() => ({ problem: "Could not save. Check your connection." }));
       if (result === "outdated") {
-        await load(true);
-        toast("Someone else changed this at the same moment, so their version is shown. Check it and redo your last change.");
-        break;
+        const newest = await store.load().catch(() => null);
+        // My changes stay marked as unsaved, so the next look tries again.
+        if (newest === null || ++clashes > 3) break;
+        const { data, lost } = merge(before, latest.current, newest.data);
+        saved.current = newest.data;
+        latest.current = data;
+        setData(data);
+        if (lost.length > 0) toast(`Someone else changed ${list(lost)} first, so their version is shown. Redo your change if you still want it.`);
+        continue;
       }
       setProblem(result === "saved" ? null : result.problem);
       // After a failed save the change stays marked as unsaved, so the next save includes it.
@@ -101,7 +109,7 @@ export function AppProvider({ children, store: givenStore, headers, loading }: {
       saved.current = after;
     }
     saving.current = false;
-  }, [store, load, toast]);
+  }, [store, toast]);
 
   useEffect(() => {
     void load();

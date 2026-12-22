@@ -74,7 +74,7 @@ test("when two people change the same quote, the first change wins and the secon
 
   await Promise.all([saved(kim), box(kim, "Distance with the load").fill("500")]);
   await box(page, "Distance with the load").fill("470");
-  await expect(page.getByText("Someone else changed this at the same moment", { exact: false })).toBeVisible();
+  await expect(page.getByText("Someone else changed the quote \u201ctransformer\u201d first, so their version is shown.", { exact: false })).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(box(page, "Distance with the load")).toHaveValue("500");
   await Promise.all([saved(page), box(page, "Distance with the load").fill("470")]);
@@ -92,6 +92,29 @@ test("work done without internet is saved once it is back", async ({ page, brows
   await Promise.all([saved(page), page.context().setOffline(false)]);
   await expect(page.getByText("Can't reach the team's database.", { exact: false })).toHaveCount(0);
   await expect(box(await colleague(browser), "Loading")).toHaveValue("Crane at both ends");
+});
+
+test("after working without internet, only what clashes is given up", async ({ page, browser }) => {
+  await signIn(page, "sam@haulage.example");
+  await expect(box(page, "Distance with the load")).toHaveValue("470");
+  await page.context().setOffline(true);
+  await box(page, "Distance with the load").fill("480");
+  await page.getByRole("button", { name: "New quote" }).click();
+  await page.getByLabel("Paste the customer's email").fill("From: Pat Doe <pat@example.com>\nSubject: Boiler to Barrie\n\nBoiler, 4 m wide");
+  await page.getByRole("button", { name: "Read this email" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Boiler to Barrie" })).toBeVisible();
+
+  const kim = await colleague(browser);
+  await Promise.all([saved(kim), box(kim, "Distance with the load").fill("510")]);
+  await page.context().setOffline(false);
+  await expect(page.getByText("Someone else changed the quote \u201ctransformer\u201d first", { exact: false })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Boiler to Barrie" })).toBeVisible();
+  await page.getByRole("link", { name: /Transformer/ }).click();
+  await expect(box(page, "Distance with the load")).toHaveValue("510");
+  await expect(async () => {
+    await look(kim);
+    await expect(kim.getByRole("link", { name: /Boiler to Barrie/ })).toBeVisible({ timeout: 1_000 });
+  }).toPass();
 });
 
 test("signing out closes everything, also after a reload", async ({ page }) => {

@@ -6,7 +6,9 @@ Turns a customer's email into a checked price quote for an oversize or overweigh
 
 ![The app open on a request to move a transformer: a scale drawing of the load on a trailer, the missing height, the permit, the escorts and a suggested price.](docs/screenshot.png)
 
-Everything in it is made up: the emails, the companies, the past jobs and the rates. Only the diesel price is real.
+**[Try it live](https://heavy-haul-quote-assistant.vercel.app).** No account needed. Your quotes are saved only in your own browser. New emails are read by an online AI, so don't paste real customer emails there.
+
+The emails, companies, past jobs and rates in it are made up. Only the diesel price and Ontario's rules and fees are real.
 
 ## How it works
 
