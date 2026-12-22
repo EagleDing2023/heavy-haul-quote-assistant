@@ -137,6 +137,16 @@ describe("the reply", () => {
     expect(body).not.toMatch(/- Width of the cargo/);
     expect(body).toMatch(/Sam Lee\nExample Haulage$/);
   });
+  it("gives a name its capital when the customer was in a hurry", () => {
+    const q = read("transformer");
+    const written = (details: Partial<Quote["details"]>) => reply("ask", { ...q, details: { ...q.details, ...details } }).body;
+    const body = written({ contactName: "trish", pickup: "oshawa", delivery: "ottawa" });
+    expect(body).toMatch(/^Hi Trish,/);
+    expect(body).toContain("Route: Oshawa to Ottawa");
+    expect(written({ contactName: "élise roy" })).toMatch(/^Hi Élise,/);
+    expect(written({ contactName: "DeShawn McKay", pickup: "120 Fairlane Road, Barrie ON" })).toMatch(/^Hi DeShawn,[^]*Route: 120 Fairlane Road, Barrie ON to /);
+    expect(written({ contactName: "" })).toMatch(/^Hi,/);
+  });
   it("turns the customer's \"our shop\" into \"your shop\"", () => {
     const q = read("transformer");
     const { body } = reply("ask", { ...q, details: { ...q.details, pickup: "our shop in Hamilton, ON" } });

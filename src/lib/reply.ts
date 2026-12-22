@@ -13,8 +13,11 @@ export interface Reply {
 
 const bullets = (lines: string[]) => lines.map((l) => `- ${l}`).join("\n");
 
+/** People in a hurry type "trish" and "oshawa". Only single words, because "our shop in hamilton" needs a person. */
+const named = (text: string) => (/^\p{Ll}+$/u.test(text) ? text.charAt(0).toUpperCase() + text.slice(1) : text);
+
 /** "our shop in Hamilton" is the customer's shop, so the reply says "your shop in Hamilton". */
-const toYou = (place: string) => place.replace(/^(our|my)\b/i, "your");
+const toYou = (place: string) => named(place.trim()).replace(/^(our|my)\b/i, "your");
 
 function sizeLines({ size }: Details): string[] {
   const lines: string[] = [];
@@ -35,7 +38,7 @@ export function writeReply(
     finalPriceCents: number | null;
   },
 ): Reply {
-  const firstName = details.contactName.trim().split(/\s+/)[0];
+  const firstName = named(details.contactName.trim().split(/\s+/)[0]!);
   const what = details.cargo ? `: ${details.cargo}` : "";
   const route = details.pickup && details.delivery ? `${toYou(details.pickup)} to ${toYou(details.delivery)}` : "";
   const opening = `Hi${firstName ? ` ${firstName}` : ""},\n\nThank you for your request${what}.`;
