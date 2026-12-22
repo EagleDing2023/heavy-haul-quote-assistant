@@ -76,7 +76,7 @@ export function earlierQuote(quote: Quote, all: Quote[]): Quote | null {
   return all.find((q) => q.id !== quote.id && q.email.fromEmail.trim().toLowerCase() === sender && (q.status === "waiting" || q.status === "sent") && q.email.receivedAt < quote.email.receivedAt) ?? null;
 }
 
-export type NextStep = "read" | "check" | "ask" | "price" | "reply" | "follow up" | "done";
+export type NextStep = "read" | "check" | "ask" | "distance" | "price" | "reply" | "follow up" | "done";
 
 /** The one thing to do next, so nobody has to work it out. */
 export function nextStep(quote: Quote, result: QuoteResult): NextStep {
@@ -85,7 +85,8 @@ export function nextStep(quote: Quote, result: QuoteResult): NextStep {
   if (quote.reading === null && quote.details.cargo === "" && quote.details.size.weightKg === null) return "read";
   if (thingsToCheck(quote).length > 0) return "check";
   if (result.early) return "ask";
-  return quote.finalPriceCents === null ? "price" : "reply";
+  if (quote.finalPriceCents !== null) return "reply";
+  return quote.pricing.loadedKm === null ? "distance" : "price";
 }
 
 /** Skips Saturdays and Sundays. Returns a date such as 2026-12-24. */

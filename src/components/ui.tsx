@@ -144,6 +144,9 @@ function parse(text: string): number | null {
 /** One line that stands in for the size columns on a phone. */
 export const jobSize = (job: PastJob) => `${Math.round(job.km).toLocaleString("en-CA")} km, ${job.widthM.toFixed(2)} m wide, ${(job.weightKg / 1000).toFixed(1)} t`;
 
+/** "a", "a and b", "a, b and c" */
+export const list = (words: string[]) => (words.length < 2 ? (words[0] ?? "") : `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`);
+
 export const day = (iso: string) => {
   // A plain date such as 2026-12-24 is a calendar day, so it must not shift with the time zone.
   const date = /^\d{4}-\d{2}-\d{2}$/.test(iso) ? new Date(`${iso}T12:00:00`) : new Date(iso);

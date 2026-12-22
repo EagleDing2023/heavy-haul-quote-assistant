@@ -133,6 +133,24 @@ test("a pasted email is only text, whatever is in it", async ({ page }) => {
   await expect(page.getByText(`Type a size, such as 4.7 m or 15'6".`)).toBeVisible();
 });
 
+test("says so when only the distance is missing", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New quote" }).click();
+  await page.getByLabel("Paste the customer's email").fill("From: Nadia Okafor <nadia@brightforge.example>\nSubject: Stamping press\n\nGuelph to Kingston please");
+  await page.getByRole("button", { name: "Read this email" }).click();
+  const facts = { Cargo: "press", Length: "21 ft", Width: `12'9"`, Height: `11'4"`, Weight: "86,000 lbs", Pickup: "Guelph", Delivery: "Kingston", "Ready date": "second week of January", Loading: "crane at the pickup" };
+  for (const [name, value] of Object.entries(facts)) await typeInto(page, name, value);
+  await expect(answer(page, "Still missing")).toContainText("Distance");
+  await expect(answer(page, "Ontario permit")).toContainText("Needs the distance");
+  await expect(page.getByText(/^Needs /)).toHaveText(["Needs the distance", "Needs the distance", "Needs the distance."]);
+  await page.getByRole("link", { name: "Look up the distance" }).click();
+  await expect(box(page, "Distance with the load")).toBeInViewport();
+  await box(page, "Distance with the load").fill("320");
+  await expect(answer(page, "Still missing")).toContainText("Ready to price");
+  await expect(answer(page, "Suggested price").locator(".price")).toHaveText(/^\$\d,\d{3}\.\d{2}$/);
+  await expect(page.getByRole("link", { name: "Look over the costs, then set your price" })).toBeVisible();
+});
+
 test("opens a saved email file", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "New quote" }).click();

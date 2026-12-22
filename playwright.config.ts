@@ -4,6 +4,8 @@
 import { defineConfig } from "@playwright/test";
 import { DEMO, HELPERS, LIVE, MAIL_PORT, SUPABASE, TEAM } from "./browser-tests/addresses.ts";
 
+/** Set this to test a published copy: SITE=https://example.vercel.app npx playwright test --project=demo */
+const SITE = process.env.SITE;
 const pretendAi = { AI_PROVIDER: "ollama", AI_MODEL: "pretend-model", OLLAMA_ADDRESS: HELPERS };
 const none = { AI_PROVIDER: "", AI_MODEL: "", OPENROUTER_API_KEY: "", MAILBOX_HOST: "", MAILBOX_USER: "", MAILBOX_PASSWORD: "" };
 const start = (address: string) => `npx next start -H 127.0.0.1 -p ${new URL(address).port}`;
@@ -20,11 +22,11 @@ export default defineConfig({
     permissions: ["clipboard-read", "clipboard-write"], trace: "retain-on-failure",
   },
   projects: [
-    { name: "demo", testIgnore: /live|team/, use: { baseURL: DEMO } },
+    { name: "demo", testIgnore: /live|team/, use: { baseURL: SITE ?? DEMO } },
     { name: "live", testMatch: /live/, fullyParallel: false, use: { baseURL: LIVE } },
     { name: "team", testMatch: /team/, fullyParallel: false, use: { baseURL: TEAM } },
   ],
-  webServer: [
+  webServer: SITE ? [] : [
     { command: "node browser-tests/helpers.ts", url: `${HELPERS}/ready` },
     { command: start(DEMO), url: DEMO, env: none },
     {

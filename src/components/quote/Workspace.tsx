@@ -23,6 +23,7 @@ function whatNext(quote: Quote, result: QuoteResult): { text: string; to: string
     case "read": return { text: "Fill in what the customer told us", to: "facts" };
     case "check": return { text: `Check the ${check.length > 2 ? `${check.slice(0, 2).join(", ")} and ${check.length - 2} more` : check.join(" and ")}`, to: "facts" };
     case "ask": return { text: "Ask the customer for the missing details", to: "reply" };
+    case "distance": return { text: "Look up the distance", to: "price" };
     case "price": return { text: "Look over the costs, then set your price", to: "price" };
     case "reply": return { text: "Approve the reply", to: "reply" };
     case "follow up": return { text: quote.followUpOn ? `Follow up on ${day(quote.followUpOn)}` : "Wait for the customer", to: null };

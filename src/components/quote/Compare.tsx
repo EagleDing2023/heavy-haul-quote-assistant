@@ -2,7 +2,7 @@
 // The second opinion: what jobs like this were charged before.
 import { useId } from "react";
 import { useApp } from "../AppProvider.tsx";
-import { day, Heading, jobSize } from "../ui.tsx";
+import { day, Heading, jobSize, list } from "../ui.tsx";
 import { formatCents } from "../../lib/cost.ts";
 import type { QuoteResult } from "../../lib/quote.ts";
 
@@ -11,13 +11,13 @@ const short = (cents: number) => `$${Math.round(cents / 100).toLocaleString("en-
 export function Compare({ result }: { result: QuoteResult }) {
   const { data } = useApp();
   const id = useId();
-  const { comparison, priceCents } = result;
+  const { comparison, priceCents, needs } = result;
   return (
     <section aria-labelledby={id} className="min-w-0">
       <Heading id={id}>What jobs like this cost before</Heading>
       <div className="mt-4">
         {comparison === null ? (
-          <p className="text-muted">Needs the distance, width and weight.</p>
+          <p className="text-muted">Needs {list(needs.comparison)}.</p>
         ) : comparison.status === "not enough" ? (
           <p className="text-muted">{comparison.reason} Use the cost-based price and your own judgement.</p>
         ) : (

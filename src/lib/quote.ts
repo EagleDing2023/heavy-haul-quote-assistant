@@ -23,6 +23,8 @@ export interface QuoteResult {
   ask: Ask[];
   /** True when a missing size could still change the price. */
   early: boolean;
+  /** What is still needed to work out each answer. Empty once it is worked out. */
+  needs: { fee: string[]; price: string[]; comparison: string[] };
   warnings: string[];
 }
 
@@ -79,6 +81,15 @@ export function buildQuote(details: Details, pricing: Pricing, settings: Setting
       ? comparePastJobs({ km: loadedKm, widthM: cargo.widthM, weightKg: cargo.weightKg }, pastJobs)
       : null;
 
+  const only = (items: Record<string, boolean>) => Object.keys(items).filter((name) => items[name]);
+  const noDistance = loadedKm === null;
+  const feeNeeds = permit.feeCents ? [] : permit.overweight === "no" ? ["the size"] : only({ "the weight": loaded.grossKg === null, "the distance": noDistance });
+  const needs = {
+    fee: feeNeeds,
+    price: priceCents !== null ? [] : [...new Set([...only({ "the distance": noDistance }), ...(used.permitCents === null ? feeNeeds : []), ...only({ "the number of escorts": used.escorts === null })])],
+    comparison: comparison ? [] : only({ "the distance": !loadedKm, "the width": cargo.widthM === null, "the weight": cargo.weightKg === null }),
+  };
+
   const ask = whatToAsk(details);
   const warnings = trailer ? [...trailerProblems(cargo, trailer), ...trailerNotes(cargo, trailer)] : [];
   if (cargo.weightKg !== null && trailer === null) warnings.push("No trailer in your list can carry this. Pick one, or add a bigger one under Rates.");
@@ -93,7 +104,7 @@ export function buildQuote(details: Details, pricing: Pricing, settings: Setting
   }
   return {
     trailer, trailerSuggested: picked === null, loaded, permit, escorts, used, cost, priceCents, comparison, ask,
-    early: ask.some((a) => a.neededForPrice), warnings,
+    early: ask.some((a) => a.neededForPrice), needs, warnings,
   };
 }
 

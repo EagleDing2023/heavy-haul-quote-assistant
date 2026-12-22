@@ -3,7 +3,7 @@ import { EXAMPLE_SETTINGS as settings } from "../src/data/exampleSettings.ts";
 import { buildQuote, leavesOntario } from "../src/lib/quote.ts";
 import { writeReply } from "../src/lib/reply.ts";
 import { loadOnTrailer, suggestTrailer, trailerNotes, trailerProblems } from "../src/lib/trailers.ts";
-import { EMPTY_DETAILS, EMPTY_PRICING, settingsSchema, type Cargo, type Details, type Email } from "../src/lib/types.ts";
+import { EMPTY_DETAILS, EMPTY_PRICING, settingsSchema, type Cargo, type Details, type Email, type Pricing } from "../src/lib/types.ts";
 
 const trailer = (id: string) => settings.trailers.find((t) => t.id === id)!;
 const cargo = (c: Partial<Cargo>): Cargo => ({ lengthM: 8, widthM: 3, heightM: 3, weightKg: 20_000, ...c });
@@ -70,6 +70,24 @@ describe("a whole quote", () => {
   it("gives no price without a distance or weight", () => {
     expect(buildQuote(transformer, EMPTY_PRICING, settings, []).priceCents).toBeNull();
     expect(buildQuote({ ...transformer, size: { ...transformer.size, weightKg: null } }, pricing, settings, []).priceCents).toBeNull();
+  });
+  it("names exactly what is still needed", () => {
+    const needs = (size: Partial<Cargo>, price: Partial<Pricing> = {}) => buildQuote({ ...transformer, size: { ...transformer.size, ...size } }, { ...pricing, ...price }, settings, []).needs;
+    expect(needs({})).toEqual({ fee: [], price: [], comparison: [] });
+    expect(needs({}, { loadedKm: null })).toEqual({ fee: ["the distance"], price: ["the distance"], comparison: ["the distance"] });
+    expect(needs({ weightKg: null })).toEqual({ fee: ["the weight"], price: ["the weight"], comparison: ["the weight"] });
+    expect(needs({ widthM: 5.4 })).toEqual({ fee: [], price: ["the number of escorts"], comparison: [] });
+    expect(needs({ lengthM: null, widthM: null, heightM: null, weightKg: 20_000 }, { axlesWithinLimits: true }).price).toEqual(["the size"]);
+  });
+  it("always gives an answer or says what it needs, whatever is missing", () => {
+    for (let known = 0; known < 32; known++) {
+      const has = (bit: number, value: number) => (known & (1 << bit) ? value : null);
+      const size = { lengthM: has(0, 8.2), widthM: has(1, 4.7), heightM: has(2, 3.4), weightKg: has(3, 30_000) };
+      for (const axlesWithinLimits of [true, false, null]) {
+        const q = buildQuote({ ...transformer, size }, { ...pricing, loadedKm: has(4, 450), axlesWithinLimits }, settings, []);
+        expect([q.needs.fee.length > 0, q.needs.price.length > 0, q.needs.comparison.length > 0], JSON.stringify(size)).toEqual([q.permit.feeCents === null, q.priceCents === null, q.comparison === null]);
+      }
+    }
   });
   it("gives no price for a superload until staff choose the escorts", () => {
     const reactor = { ...transformer, size: { lengthM: 14, widthM: 5.4, heightM: 5.6, weightKg: 142_000 } };

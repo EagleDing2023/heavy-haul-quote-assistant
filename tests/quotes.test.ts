@@ -63,6 +63,8 @@ describe("what a person must still do", () => {
     expect(nextStep(filled, priced(filled))).toBe("ask");
     const complete = withSize(filled, { heightM: 3.2 });
     expect(nextStep(complete, priced(complete))).toBe("price");
+    const unknownRoute: Quote = { ...complete, pricing: { ...complete.pricing, loadedKm: null } };
+    expect(nextStep(unknownRoute, priced(unknownRoute))).toBe("distance");
     const decided: Quote = { ...complete, finalPriceCents: 720_000 };
     expect(nextStep(decided, priced(decided))).toBe("reply");
     expect(nextStep({ ...decided, status: "sent" }, priced(decided))).toBe("follow up");

@@ -10,15 +10,6 @@ Everything in it is made up: the emails, the companies, the past jobs and the ra
 
 ## How it works
 
-```mermaid
-flowchart LR
-  A[Customer's email] --> B[AI copies<br>the words]
-  B --> C[Code checks them<br>against the email]
-  C --> D[Code applies<br>Ontario's rules]
-  D --> E[Code works out<br>the price]
-  E --> F[A person decides<br>and sends]
-```
-
 1. **AI copies.** It copies names, places, sizes and weights out of the email, word for word. It never does math and never sees a price.
 2. **Code checks the AI.** Every answer must really be in the email, or it is thrown out. Unclear units, rough numbers and contradictions are flagged.
 3. **Code applies the rules.** Size limits, permit fees and escorts come from Ontario's published rules.
