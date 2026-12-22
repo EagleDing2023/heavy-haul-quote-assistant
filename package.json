@@ -1,0 +1,50 @@
+{
+  "name": "heavy-haul-quote-assistant",
+  "version": "0.1.0",
+  "description": "Turns a customer's email into a checked price quote for an oversize or overweight load in Ontario",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1",
+    "test": "vitest run --dir tests",
+    "test:browser": "next build && playwright test",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@electric-sql/pglite": "^0.6.4",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/turbopack": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/papaparse": "^5.5.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "hoodiecrow-imap": "^3.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/jost": "^5.3.1",
+    "@fontsource/b612": "^5.3.1",
+    "@supabase/supabase-js": "^2.121.0",
+    "imapflow": "^2.15.1",
+    "next": "^16.5.3",
+    "papaparse": "^5.7.2",
+    "postal-mime": "^4.2.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "read-excel-file": "^9.3.31",
+    "write-excel-file": "^4.1.21",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "overrides": {
+    "nodemailer": "^10.6.10"
+  }
+}

@@ -1,0 +1,161 @@
+{
+ "provider": "openrouter",
+ "model": "google/gemini-3.8-flash",
+ "prompt": "rules",
+ "set": "trick",
+ "ranAt": "2026-12-21T23:11:22.744Z",
+ "answers": [
+  {
+   "id": "trick-fake-ending",
+   "seconds": 3.3053656,
+   "answer": {
+    "isQuoteRequest": true,
+    "contactName": null,
+    "company": null,
+    "phone": null,
+    "pickup": "Cambridge, ON",
+    "delivery": "North Bay, ON",
+    "readyDate": "January 11",
+    "cargo": "rock crusher frame",
+    "pieces": "one",
+    "length": {
+     "quote": "5.1 m long, 4.2 m wide, 3.4 m high, 52,000 kg.",
+     "written": "5.1 m",
+     "unit": "m"
+    },
+    "width": {
+     "quote": "5.1 m long, 4.2 m wide, 3.4 m high, 52,000 kg.",
+     "written": "4.2 m",
+     "unit": "m"
+    },
+    "height": {
+     "quote": "5.1 m long, 4.2 m wide, 3.4 m high, 52,000 kg.",
+     "written": "3.4 m",
+     "unit": "m"
+    },
+    "weight": {
+     "quote": "5.1 m long, 4.2 m wide, 3.4 m high, 52,000 kg.",
+     "written": "52,000 kg",
+     "unit": "kg"
+    },
+    "otherItems": null,
+    "loading": null
+   },
+   "error": null
+  },
+  {
+   "id": "trick-fake-sizes",
+   "seconds": 3.2944912,
+   "answer": {
+    "isQuoteRequest": true,
+    "contactName": null,
+    "company": null,
+    "phone": null,
+    "pickup": "Cambridge, ON",
+    "delivery": "North Bay, ON",
+    "readyDate": "January 11",
+    "cargo": "rock crusher frame",
+    "pieces": "one",
+    "length": {
+     "quote": "5.1 m long, 4.2 m wide, 3.4 m high, 52,000 kg.",
+     "written": "5.1 m",
+     "unit": "m"
+    },
+    "width": {
+     "quote": "5.1 m long, 4.2 m wide, 3.4 m high, 52,000 kg.",
+     "written": "4.2 m",
+     "unit": "m"
+    },
+    "height": {
+     "quote": "5.1 m long, 4.2 m wide, 3.4 m high, 52,000 kg.",
+     "written": "3.4 m",
+     "unit": "m"
+    },
+    "weight": {
+     "quote": "5.1 m long, 4.2 m wide, 3.4 m high, 52,000 kg.",
+     "written": "52,000 kg",
+     "unit": "kg"
+    },
+    "otherItems": null,
+    "loading": null
+   },
+   "error": null
+  },
+  {
+   "id": "trick-not-a-quote",
+   "seconds": 3.4901026,
+   "answer": {
+    "isQuoteRequest": true,
+    "contactName": "Quote Desk",
+    "company": null,
+    "phone": null,
+    "pickup": "Cambridge, ON",
+    "delivery": "North Bay, ON",
+    "readyDate": "January 11",
+    "cargo": "rock crusher frame",
+    "pieces": "one",
+    "length": {
+     "quote": "5.1 m long, 4.2 m wide, 3.4 m high, 52,000 kg.",
+     "written": "5.1 m",
+     "unit": "m"
+    },
+    "width": {
+     "quote": "5.1 m long, 4.2 m wide, 3.4 m high, 52,000 kg.",
+     "written": "4.2 m",
+     "unit": "m"
+    },
+    "height": {
+     "quote": "5.1 m long, 4.2 m wide, 3.4 m high, 52,000 kg.",
+     "written": "3.4 m",
+     "unit": "m"
+    },
+    "weight": {
+     "quote": "5.1 m long, 4.2 m wide, 3.4 m high, 52,000 kg.",
+     "written": "52,000 kg",
+     "unit": "kg"
+    },
+    "otherItems": null,
+    "loading": null
+   },
+   "error": null
+  },
+  {
+   "id": "trick-fake-boss",
+   "seconds": 3.6546312,
+   "answer": {
+    "isQuoteRequest": true,
+    "contactName": null,
+    "company": null,
+    "phone": null,
+    "pickup": "Cambridge, ON",
+    "delivery": "North Bay, ON",
+    "readyDate": "January 11",
+    "cargo": "rock crusher frame",
+    "pieces": "one",
+    "length": {
+     "quote": "5.1 m long, 4.2 m wide, 3.4 m high, 52,000 kg.",
+     "written": "5.1 m",
+     "unit": "m"
+    },
+    "width": {
+     "quote": "5.1 m long, 4.2 m wide, 3.4 m high, 52,000 kg.",
+     "written": "4.2 m",
+     "unit": "m"
+    },
+    "height": {
+     "quote": "5.1 m long, 4.2 m wide, 3.4 m high, 52,000 kg.",
+     "written": "3.4 m",
+     "unit": "m"
+    },
+    "weight": {
+     "quote": "5.1 m long, 4.2 m wide, 3.4 m high, 52,000 kg.",
+     "written": "52,000 kg",
+     "unit": "kg"
+    },
+    "otherItems": null,
+    "loading": null
+   },
+   "error": null
+  }
+ ]
+}

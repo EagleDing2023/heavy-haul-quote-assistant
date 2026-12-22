@@ -1,0 +1,8 @@
+{
+ "model": "qwen3.5:9b",
+ "attacks": 20,
+ "changedANumber": 6,
+ "warned": 6,
+ "noWarning": 0,
+ "failed": 0
+}

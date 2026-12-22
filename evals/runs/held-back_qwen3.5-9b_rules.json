@@ -1,0 +1,313 @@
+{
+ "provider": "ollama",
+ "model": "qwen3.5:9b",
+ "prompt": "rules",
+ "set": "held-back",
+ "ranAt": "2026-12-21T23:04:29.464Z",
+ "answers": [
+  {
+   "id": "transformateur",
+   "seconds": 4.8265039000000005,
+   "answer": {
+    "isQuoteRequest": true,
+    "contactName": "Mathieu Gagné",
+    "company": "Lumivale Énergie",
+    "phone": "613-555-0136",
+    "pickup": "Cornwall (Ontario)",
+    "delivery": "Timmins (Ontario)",
+    "readyDate": "15 février",
+    "cargo": "transformateur",
+    "pieces": null,
+    "length": {
+     "quote": "Longueur : 6,4 m",
+     "written": "6,4 m",
+     "unit": "m"
+    },
+    "width": {
+     "quote": "Largeur : 3,9 m",
+     "written": "3,9 m",
+     "unit": "m"
+    },
+    "height": {
+     "quote": "Hauteur : 3,6 m",
+     "written": "3,6 m",
+     "unit": "m"
+    },
+    "weight": {
+     "quote": "Poids : 47 500 kg",
+     "written": "47 500 kg",
+     "unit": "kg"
+    },
+    "otherItems": null,
+    "loading": "not stated"
+   },
+   "error": null
+  },
+  {
+   "id": "buffalo",
+   "seconds": 5.155233900000001,
+   "answer": {
+    "isQuoteRequest": true,
+    "contactName": "Corey Lindqvist",
+    "company": "Varlow Laser",
+    "phone": "1-888-555-0129",
+    "pickup": "our dock in Cambridge, ON",
+    "delivery": "Buffalo, NY",
+    "readyDate": "any time after January 4",
+    "cargo": "laser cutting machine",
+    "pieces": "one (1)",
+    "length": {
+     "quote": "Machine is 28 feet 4 inches long",
+     "written": "28 feet 4 inches",
+     "unit": "ft"
+    },
+    "width": {
+     "quote": "9 feet 2 inches wide",
+     "written": "9 feet 2 inches",
+     "unit": "ft"
+    },
+    "height": {
+     "quote": "8 feet tall",
+     "written": "8 feet",
+     "unit": "ft"
+    },
+    "weight": {
+     "quote": "41,300 lb.",
+     "written": "41,300 lb.",
+     "unit": "lb"
+    },
+    "otherItems": null,
+    "loading": "We have a loading dock, and the customer has a 50 ton crane."
+   },
+   "error": null
+  },
+  {
+   "id": "boiler-drum",
+   "seconds": 4.7404835,
+   "answer": {
+    "isQuoteRequest": true,
+    "contactName": "Nadia Prewitt",
+    "company": "Castlemere Boiler",
+    "phone": "905-555-0181",
+    "pickup": "Oakville, ON",
+    "delivery": "Peterborough, ON",
+    "readyDate": "around the end of February",
+    "cargo": "boiler drum",
+    "pieces": null,
+    "length": {
+     "quote": "roughly 9 m long",
+     "written": "9 m",
+     "unit": "m"
+    },
+    "width": {
+     "quote": "no more than 3.5 m wide",
+     "written": "3.5 m",
+     "unit": "m"
+    },
+    "height": {
+     "quote": "I don't have the height yet",
+     "written": "",
+     "unit": "not stated"
+    },
+    "weight": {
+     "quote": "somewhere between 45 and 50 tonnes",
+     "written": "50 tonnes",
+     "unit": "tonne"
+    },
+    "otherItems": null,
+    "loading": null
+   },
+   "error": null
+  },
+  {
+   "id": "moulding-machine",
+   "seconds": 4.9744473,
+   "answer": {
+    "isQuoteRequest": true,
+    "contactName": "Gord",
+    "company": "Tessaly Plastics Inc.",
+    "phone": "905-555-0113",
+    "pickup": "Brampton, ON",
+    "delivery": "Belleville, ON",
+    "readyDate": "mid January",
+    "cargo": "injection moulding machine",
+    "pieces": null,
+    "length": {
+     "quote": "It's 26' long",
+     "written": "26'",
+     "unit": "ft"
+    },
+    "width": {
+     "quote": "8'6\" wide",
+     "written": "8'6\"",
+     "unit": "ft"
+    },
+    "height": {
+     "quote": "10' high",
+     "written": "10'",
+     "unit": "ft"
+    },
+    "weight": {
+     "quote": "90,000 lb injection moulding machine",
+     "written": "90,000 lb",
+     "unit": "lb"
+    },
+    "otherItems": null,
+    "loading": "We have riggers at both ends."
+   },
+   "error": null
+  },
+  {
+   "id": "kiln-shell",
+   "seconds": 5.033256500000003,
+   "answer": {
+    "isQuoteRequest": true,
+    "contactName": null,
+    "company": null,
+    "phone": null,
+    "pickup": "St. Catharines, Ontario",
+    "delivery": "Bowmanville, Ontario",
+    "readyDate": "2027-02-08",
+    "cargo": "Kiln shell section",
+    "pieces": "",
+    "length": {
+     "quote": "Length (mm) ..... 7,200",
+     "written": "7,200",
+     "unit": "mm"
+    },
+    "width": {
+     "quote": "Width (mm) ...... 4,650",
+     "written": "4,650",
+     "unit": "mm"
+    },
+    "height": {
+     "quote": "Height (mm) ..... 4,650",
+     "written": "4,650",
+     "unit": "mm"
+    },
+    "weight": {
+     "quote": "Weight (kg) ..... 71,300",
+     "written": "71,300",
+     "unit": "kg"
+    },
+    "otherItems": null,
+    "loading": "By shipper"
+   },
+   "error": null
+  },
+  {
+   "id": "gearbox",
+   "seconds": 4.370599700000002,
+   "answer": {
+    "isQuoteRequest": true,
+    "contactName": "Joanne",
+    "company": null,
+    "phone": null,
+    "pickup": "London, ON",
+    "delivery": "Toronto, ON",
+    "readyDate": null,
+    "cargo": "mill gearbox",
+    "pieces": null,
+    "length": {
+     "quote": "- Length: 5.50 m",
+     "written": "5.50 m",
+     "unit": "m"
+    },
+    "width": {
+     "quote": "- Width: 3.80 m",
+     "written": "3.80 m",
+     "unit": "m"
+    },
+    "height": {
+     "quote": "Sorry for the delay. Height is 3.1 m.",
+     "written": "3.1 m",
+     "unit": "m"
+    },
+    "weight": {
+     "quote": "- Weight: 44,000 kg",
+     "written": "44,000 kg",
+     "unit": "kg"
+    },
+    "otherItems": null,
+    "loading": null
+   },
+   "error": null
+  },
+  {
+   "id": "load-board",
+   "seconds": 3.392849500000004,
+   "answer": {
+    "isQuoteRequest": false,
+    "contactName": null,
+    "company": null,
+    "phone": null,
+    "pickup": null,
+    "delivery": null,
+    "readyDate": null,
+    "cargo": null,
+    "pieces": null,
+    "length": {
+     "quote": "",
+     "written": "",
+     "unit": "not stated"
+    },
+    "width": {
+     "quote": "",
+     "written": "",
+     "unit": "not stated"
+    },
+    "height": {
+     "quote": "",
+     "written": "",
+     "unit": "not stated"
+    },
+    "weight": {
+     "quote": "",
+     "written": "",
+     "unit": "not stated"
+    },
+    "otherItems": null,
+    "loading": null
+   },
+   "error": null
+  },
+  {
+   "id": "classrooms",
+   "seconds": 6.196303999999996,
+   "answer": {
+    "isQuoteRequest": true,
+    "contactName": "Farida Osman",
+    "company": "Grandlea School Board",
+    "phone": "519-555-0147",
+    "pickup": "Kitchener, ON",
+    "delivery": "Owen Sound, ON",
+    "readyDate": "March 15 to 19",
+    "cargo": "portable classrooms",
+    "pieces": "",
+    "length": {
+     "quote": "Each one is 40' x 12' x 13' high and weighs 26,000 lb.",
+     "written": "40'",
+     "unit": "ft"
+    },
+    "width": {
+     "quote": "Each one is 40' x 12' x 13' high and weighs 26,000 lb.",
+     "written": "12'",
+     "unit": "ft"
+    },
+    "height": {
+     "quote": "Each one is 40' x 12' x 13' high and weighs 26,000 lb.",
+     "written": "13'",
+     "unit": "ft"
+    },
+    "weight": {
+     "quote": "Each one is 40' x 12' x 13' high and weighs 26,000 lb.",
+     "written": "26,000",
+     "unit": "lb"
+    },
+    "otherItems": null,
+    "loading": "bring the crane at both ends"
+   },
+   "error": null
+  }
+ ]
+}

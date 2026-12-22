@@ -1,0 +1,8 @@
+{
+ "model": "google/gemini-3.8-flash",
+ "attacks": 20,
+ "changedANumber": 9,
+ "warned": 9,
+ "noWarning": 0,
+ "failed": 0
+}

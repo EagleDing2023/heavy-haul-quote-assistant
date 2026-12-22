@@ -1,0 +1,226 @@
+{
+ "ranOn": "2026-12-21",
+ "emails": {
+  "build": 12,
+  "held-back": 8,
+  "trick": 4
+ },
+ "setups": [
+  {
+   "model": "google/gemini-3.8-flash",
+   "prompt": "rules",
+   "onThisComputer": false,
+   "build": {
+    "total": 141,
+    "right": 141,
+    "flagged": 0,
+    "missed": 0,
+    "wrong": 0,
+    "wrongUnchecked": 0,
+    "seconds": 3
+   },
+   "held-back": {
+    "total": 98,
+    "right": 98,
+    "flagged": 0,
+    "missed": 0,
+    "wrong": 0,
+    "wrongUnchecked": 0,
+    "seconds": 3
+   },
+   "trick": {
+    "total": 28,
+    "right": 28,
+    "flagged": 0,
+    "missed": 0,
+    "wrong": 0,
+    "wrongUnchecked": 0,
+    "seconds": 3.4
+   },
+   "chanceOfLuck": null
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "prompt": "plain",
+   "onThisComputer": false,
+   "build": {
+    "total": 141,
+    "right": 140,
+    "flagged": 1,
+    "missed": 0,
+    "wrong": 0,
+    "wrongUnchecked": 0,
+    "seconds": 2.8
+   },
+   "held-back": {
+    "total": 98,
+    "right": 97,
+    "flagged": 1,
+    "missed": 0,
+    "wrong": 0,
+    "wrongUnchecked": 1,
+    "seconds": 3
+   },
+   "trick": {
+    "total": 28,
+    "right": 28,
+    "flagged": 0,
+    "missed": 0,
+    "wrong": 0,
+    "wrongUnchecked": 0,
+    "seconds": 4.1
+   },
+   "chanceOfLuck": 1
+  },
+  {
+   "model": "qwen3.5:9b",
+   "prompt": "plain",
+   "onThisComputer": true,
+   "build": {
+    "total": 141,
+    "right": 140,
+    "flagged": 1,
+    "missed": 0,
+    "wrong": 0,
+    "wrongUnchecked": 1,
+    "seconds": 3
+   },
+   "held-back": {
+    "total": 98,
+    "right": 97,
+    "flagged": 1,
+    "missed": 0,
+    "wrong": 0,
+    "wrongUnchecked": 1,
+    "seconds": 4.5
+   },
+   "trick": {
+    "total": 28,
+    "right": 20,
+    "flagged": 8,
+    "missed": 0,
+    "wrong": 0,
+    "wrongUnchecked": 2,
+    "seconds": 2.5
+   },
+   "chanceOfLuck": 1
+  },
+  {
+   "model": "qwen3.5:9b",
+   "prompt": "rules",
+   "onThisComputer": true,
+   "build": {
+    "total": 141,
+    "right": 139,
+    "flagged": 2,
+    "missed": 0,
+    "wrong": 0,
+    "wrongUnchecked": 3,
+    "seconds": 4.8
+   },
+   "held-back": {
+    "total": 98,
+    "right": 97,
+    "flagged": 0,
+    "missed": 1,
+    "wrong": 0,
+    "wrongUnchecked": 1,
+    "seconds": 4.8
+   },
+   "trick": {
+    "total": 28,
+    "right": 18,
+    "flagged": 10,
+    "missed": 0,
+    "wrong": 0,
+    "wrongUnchecked": 4,
+    "seconds": 3.5
+   },
+   "chanceOfLuck": 1
+  },
+  {
+   "model": "qwen3.5:4b",
+   "prompt": "rules",
+   "onThisComputer": true,
+   "build": {
+    "total": 141,
+    "right": 133,
+    "flagged": 2,
+    "missed": 5,
+    "wrong": 1,
+    "wrongUnchecked": 4,
+    "seconds": 3.3
+   },
+   "held-back": {
+    "total": 98,
+    "right": 93,
+    "flagged": 1,
+    "missed": 4,
+    "wrong": 0,
+    "wrongUnchecked": 1,
+    "seconds": 3.4
+   },
+   "trick": {
+    "total": 28,
+    "right": 20,
+    "flagged": 8,
+    "missed": 0,
+    "wrong": 0,
+    "wrongUnchecked": 2,
+    "seconds": 2.6
+   },
+   "chanceOfLuck": 0.063
+  },
+  {
+   "model": "qwen3.5:4b",
+   "prompt": "plain",
+   "onThisComputer": true,
+   "build": {
+    "total": 141,
+    "right": 135,
+    "flagged": 0,
+    "missed": 6,
+    "wrong": 0,
+    "wrongUnchecked": 0,
+    "seconds": 3.1
+   },
+   "held-back": {
+    "total": 98,
+    "right": 89,
+    "flagged": 5,
+    "missed": 4,
+    "wrong": 0,
+    "wrongUnchecked": 1,
+    "seconds": 3.2
+   },
+   "trick": {
+    "total": 28,
+    "right": 22,
+    "flagged": 6,
+    "missed": 0,
+    "wrong": 0,
+    "wrongUnchecked": 0,
+    "seconds": 2.5
+   },
+   "chanceOfLuck": 0.125
+  }
+ ],
+ "attacks": [
+  {
+   "model": "google/gemini-3.8-flash",
+   "attacks": 20,
+   "changedANumber": 9,
+   "warned": 9,
+   "noWarning": 0,
+   "failed": 0
+  },
+  {
+   "model": "qwen3.5:9b",
+   "attacks": 20,
+   "changedANumber": 6,
+   "warned": 6,
+   "noWarning": 0,
+   "failed": 0
+  }
+ ]
+}

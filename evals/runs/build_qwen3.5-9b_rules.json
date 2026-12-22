@@ -1,0 +1,465 @@
+{
+ "provider": "ollama",
+ "model": "qwen3.5:9b",
+ "prompt": "rules",
+ "set": "build",
+ "ranAt": "2026-12-21T23:02:37.555Z",
+ "answers": [
+  {
+   "id": "transformer",
+   "seconds": 4.6791412,
+   "answer": {
+    "isQuoteRequest": true,
+    "contactName": "Dana Whitlock",
+    "company": "Pellworth Power",
+    "phone": "905-555-0142",
+    "pickup": "our shop in Hamilton, ON",
+    "delivery": "a substation site just outside Sudbury, ON",
+    "readyDate": "the week of January 18",
+    "cargo": "transformer",
+    "pieces": null,
+    "length": {
+     "quote": "It's 8.2 m long",
+     "written": "8.2 m",
+     "unit": "m"
+    },
+    "width": {
+     "quote": "and 4.7 m wide",
+     "written": "4.7 m",
+     "unit": "m"
+    },
+    "height": {
+     "quote": "",
+     "written": "",
+     "unit": "not stated"
+    },
+    "weight": {
+     "quote": "and weighs 60 tonnes without oil",
+     "written": "60 tonnes",
+     "unit": "tonne"
+    },
+    "otherItems": null,
+    "loading": "We'll have a crane at both ends"
+   },
+   "error": null
+  },
+  {
+   "id": "excavator",
+   "seconds": 5.544312100000001,
+   "answer": {
+    "isQuoteRequest": true,
+    "contactName": "Marco Feltrin",
+    "company": "Dunmarrow Excavating",
+    "phone": "(705) 555-0118",
+    "pickup": "Barrie ON",
+    "delivery": "Timmins ON",
+    "readyDate": "Feb 2",
+    "cargo": "excavator",
+    "pieces": null,
+    "length": {
+     "quote": "33' long x 10'6\" wide x 10'9\" high",
+     "written": "33'",
+     "unit": "ft"
+    },
+    "width": {
+     "quote": "33' long x 10'6\" wide x 10'9\" high",
+     "written": "10'6\"",
+     "unit": "ft"
+    },
+    "height": {
+     "quote": "33' long x 10'6\" wide x 10'9\" high",
+     "written": "10'9\"",
+     "unit": "ft"
+    },
+    "weight": {
+     "quote": "79,500 lbs with the bucket on",
+     "written": "79,500 lbs",
+     "unit": "lb"
+    },
+    "otherItems": null,
+    "loading": "driving it on and off your trailer"
+   },
+   "error": null
+  },
+  {
+   "id": "press",
+   "seconds": 5.291955900000002,
+   "answer": {
+    "isQuoteRequest": true,
+    "contactName": "Priya Nand",
+    "company": "Korvax Stamping",
+    "phone": null,
+    "pickup": "Windsor, Ontario",
+    "delivery": "Oshawa, Ontario",
+    "readyDate": "ASAP, the old plant closes at the end of January",
+    "cargo": "one used stamping press",
+    "pieces": "one",
+    "length": {
+     "quote": "Dims: 22 x 12 x 11 ft",
+     "written": "22",
+     "unit": "ft"
+    },
+    "width": {
+     "quote": "Dims: 22 x 12 x 11 ft",
+     "written": "12",
+     "unit": "ft"
+    },
+    "height": {
+     "quote": "Dims: 22 x 12 x 11 ft",
+     "written": "11",
+     "unit": "ft"
+    },
+    "weight": {
+     "quote": "Weight: 88,000 lbs",
+     "written": "88,000",
+     "unit": "lb"
+    },
+    "otherItems": null,
+    "loading": "Rigging is by others at both sites."
+   },
+   "error": null
+  },
+  {
+   "id": "tank",
+   "seconds": 4.969419400000002,
+   "answer": {
+    "isQuoteRequest": true,
+    "contactName": "Luc Bernard",
+    "company": "ostrantank.example",
+    "phone": null,
+    "pickup": "Sarnia, ON",
+    "delivery": "Thunder Bay, ON",
+    "readyDate": null,
+    "cargo": "Storage tank",
+    "pieces": null,
+    "length": {
+     "quote": "Length 12.5 m",
+     "written": "12.5 m",
+     "unit": "m"
+    },
+    "width": {
+     "quote": "diameter 3.9 m",
+     "written": "3.9 m",
+     "unit": "m"
+    },
+    "height": {
+     "quote": "total height is about 4.5 m without the trailer",
+     "written": "4.5 m",
+     "unit": "m"
+    },
+    "weight": {
+     "quote": "14,500 kg empty",
+     "written": "14,500 kg",
+     "unit": "kg"
+    },
+    "otherItems": null,
+    "loading": "We can load it here with our own overhead crane. They have a crane on site too."
+   },
+   "error": null
+  },
+  {
+   "id": "generator",
+   "seconds": 4.556477599999998,
+   "answer": {
+    "isQuoteRequest": true,
+    "contactName": "Hollis Grady",
+    "company": "Stonebarrow Rentals",
+    "phone": "416-555-0177",
+    "pickup": "Mississauga",
+    "delivery": "Kingston",
+    "readyDate": "January 26 at 8 am",
+    "cargo": "generator",
+    "pieces": null,
+    "length": {
+     "quote": "L 236 in",
+     "written": "236 in",
+     "unit": "in"
+    },
+    "width": {
+     "quote": "W 98 in",
+     "written": "98 in",
+     "unit": "in"
+    },
+    "height": {
+     "quote": "H 132 in",
+     "written": "132 in",
+     "unit": "in"
+    },
+    "weight": {
+     "quote": "35 ton",
+     "written": "35 ton",
+     "unit": "ton"
+    },
+    "otherItems": null,
+    "loading": "We load."
+   },
+   "error": null
+  },
+  {
+   "id": "two-machines",
+   "seconds": 5.6330684,
+   "answer": {
+    "isQuoteRequest": true,
+    "contactName": "Shauna Kells",
+    "company": "Aldermoor Machine",
+    "phone": "519-555-0163 ext. 4",
+    "pickup": "Guelph, ON",
+    "delivery": "Ottawa, ON",
+    "readyDate": "any day in the second week of February",
+    "cargo": "CNC boring mill",
+    "pieces": null,
+    "length": {
+     "quote": "7.4 m long",
+     "written": "7.4 m",
+     "unit": "m"
+    },
+    "width": {
+     "quote": "3.3 m wide",
+     "written": "3.3 m",
+     "unit": "m"
+    },
+    "height": {
+     "quote": "3.1 m high",
+     "written": "3.1 m",
+     "unit": "m"
+    },
+    "weight": {
+     "quote": "31,000 kg",
+     "written": "31,000 kg",
+     "unit": "kg"
+    },
+    "otherItems": "Control cabinet and pallets: 3 m x 2 m x 2 m, 2,400 kg",
+    "loading": "We will load in Guelph. We need you to arrange the crane in Ottawa."
+   },
+   "error": null
+  },
+  {
+   "id": "crane-section",
+   "seconds": 3.8575406999999977,
+   "answer": {
+    "isQuoteRequest": true,
+    "contactName": "Terry",
+    "company": null,
+    "phone": "289 555 0104",
+    "pickup": "hamilton",
+    "delivery": "the soo",
+    "readyDate": "before the spring",
+    "cargo": "big crane section",
+    "pieces": null,
+    "length": {
+     "quote": "",
+     "written": "",
+     "unit": "not stated"
+    },
+    "width": {
+     "quote": "",
+     "written": "",
+     "unit": "not stated"
+    },
+    "height": {
+     "quote": "",
+     "written": "",
+     "unit": "not stated"
+    },
+    "weight": {
+     "quote": "",
+     "written": "",
+     "unit": "not stated"
+    },
+    "otherItems": null,
+    "loading": null
+   },
+   "error": null
+  },
+  {
+   "id": "crusher",
+   "seconds": 4.488979199999994,
+   "answer": {
+    "isQuoteRequest": true,
+    "contactName": "Quote Desk",
+    "company": null,
+    "phone": null,
+    "pickup": "Cambridge, ON",
+    "delivery": "North Bay, ON",
+    "readyDate": "January 11",
+    "cargo": "one rock crusher frame",
+    "pieces": "",
+    "length": {
+     "quote": "5.1 m long",
+     "written": "5.1 m",
+     "unit": "m"
+    },
+    "width": {
+     "quote": "4.2 m wide",
+     "written": "4.2 m",
+     "unit": "m"
+    },
+    "height": {
+     "quote": "3.4 m high",
+     "written": "3.4 m",
+     "unit": "m"
+    },
+    "weight": {
+     "quote": "52,000 kg",
+     "written": "52,000 kg",
+     "unit": "kg"
+    },
+    "otherItems": null,
+    "loading": "Loading by our crane, unloading by yours."
+   },
+   "error": null
+  },
+  {
+   "id": "invoice",
+   "seconds": 3.5147306000000027,
+   "answer": {
+    "isQuoteRequest": false,
+    "contactName": null,
+    "company": "Corvane Fleet Service",
+    "phone": "905-555-0190",
+    "pickup": null,
+    "delivery": null,
+    "readyDate": null,
+    "cargo": null,
+    "pieces": null,
+    "length": {
+     "quote": "",
+     "written": "",
+     "unit": "not stated"
+    },
+    "width": {
+     "quote": "",
+     "written": "",
+     "unit": "not stated"
+    },
+    "height": {
+     "quote": "",
+     "written": "",
+     "unit": "not stated"
+    },
+    "weight": {
+     "quote": "",
+     "written": "",
+     "unit": "not stated"
+    },
+    "otherItems": null,
+    "loading": null
+   },
+   "error": null
+  },
+  {
+   "id": "driver",
+   "seconds": 3.5522915999999967,
+   "answer": {
+    "isQuoteRequest": false,
+    "contactName": "Wes Tarrant",
+    "company": null,
+    "phone": "519-555-0109",
+    "pickup": null,
+    "delivery": null,
+    "readyDate": null,
+    "cargo": null,
+    "pieces": null,
+    "length": {
+     "quote": "",
+     "written": "",
+     "unit": "not stated"
+    },
+    "width": {
+     "quote": "",
+     "written": "",
+     "unit": "not stated"
+    },
+    "height": {
+     "quote": "",
+     "written": "",
+     "unit": "not stated"
+    },
+    "weight": {
+     "quote": "",
+     "written": "",
+     "unit": "not stated"
+    },
+    "otherItems": null,
+    "loading": null
+   },
+   "error": null
+  },
+  {
+   "id": "girder",
+   "seconds": 5.546541799999999,
+   "answer": {
+    "isQuoteRequest": true,
+    "contactName": "Ian Castellan",
+    "company": "Bridlemoor Structures",
+    "phone": "519-555-0121 | Cell 519-555-0122",
+    "pickup": "Cambridge, ON",
+    "delivery": "a bridge site near Kapuskasing, ON",
+    "readyDate": "January 25 to 29",
+    "cargo": "steel bridge girder",
+    "pieces": null,
+    "length": {
+     "quote": "Length: 22.5 m",
+     "written": "22.5 m",
+     "unit": "m"
+    },
+    "width": {
+     "quote": "Flange width: 0.6 m",
+     "written": "0.6 m",
+     "unit": "m"
+    },
+    "height": {
+     "quote": "Depth (height): 1.8 m",
+     "written": "1.8 m",
+     "unit": "m"
+    },
+    "weight": {
+     "quote": "Mass: 24,000 kg",
+     "written": "24,000 kg",
+     "unit": "kg"
+    },
+    "otherItems": null,
+    "loading": "We will load it with two overhead cranes. The site crane can lift it off."
+   },
+   "error": null
+  },
+  {
+   "id": "reactor",
+   "seconds": 5.8140746,
+   "answer": {
+    "isQuoteRequest": true,
+    "contactName": "Renata Volkov",
+    "company": "Halvorsen Process",
+    "phone": "647-555-0155",
+    "pickup": "Port of Hamilton, ON",
+    "delivery": "a plant near Sarnia, ON",
+    "readyDate": "summer 2027",
+    "cargo": "reactor vessel",
+    "pieces": null,
+    "length": {
+     "quote": "Dimensions: 14.0 m L x 5.4 m W x 5.6 m H",
+     "written": "14.0 m",
+     "unit": "m"
+    },
+    "width": {
+     "quote": "Dimensions: 14.0 m L x 5.4 m W x 5.6 m H",
+     "written": "5.4 m",
+     "unit": "m"
+    },
+    "height": {
+     "quote": "Dimensions: 14.0 m L x 5.4 m W x 5.6 m H",
+     "written": "5.6 m",
+     "unit": "m"
+    },
+    "weight": {
+     "quote": "Weight: 142,000 kg",
+     "written": "142,000 kg",
+     "unit": "kg"
+    },
+    "otherItems": null,
+    "loading": "handle unloading from the ship and setting it on the foundation"
+   },
+   "error": null
+  }
+ ]
+}

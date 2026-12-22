@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "B612", system-ui, sans-serif;
+  --font-head: "Jost Variable", "Futura", system-ui, sans-serif;
+
+  /* The same in both modes: yellow areas, and the black words on them. */
+  --color-yellow: #fdcd00;
+  --color-ink: #101010;
+
+  /* Dark mode, which is the default. */
+  --color-page: #101010;
+  --color-panel: #1c1c1c;
+  --color-paper: #f3f3f1;
+  --color-line: #3d3d3d;
+  --color-edge: #7d7d7d;
+  --color-muted: #b9b9b9;
+  --color-strong: #ffffff;
+  --color-accent: #fdcd00;
+  --color-underline: #fdcd00;
+  --color-press: #ffffff;
+  --color-warn: #ffa05c;
+  --color-bad: #ff8577;
+  --color-good: #63cf98;
+  --color-cargo: #2b2506;
+  --color-hatch: rgb(253 205 0 / 0.45);
+  --color-dot-edge: #1c1c1c;
+}
+
+@layer base {
+  /* Yellow words and thin yellow lines can't be read on a light page. There they turn black, and yellow stays as the fill. */
+  [data-theme="light"] {
+    color-scheme: light;
+    --color-page: #f1f1ed;
+    --color-panel: #ffffff;
+    --color-paper: #ffffff;
+    --color-line: #d3d3cc;
+    --color-edge: #75756f;
+    --color-muted: #55554f;
+    --color-strong: #101010;
+    --color-accent: #101010;
+    --color-underline: #b38600;
+    --color-press: #e6ba00;
+    --color-warn: #9a4600;
+    --color-bad: #b3261e;
+    --color-good: #176f43;
+    --color-cargo: #fdcd00;
+    --color-hatch: rgb(16 16 16 / 0.2);
+    --color-dot-edge: #101010;
+  }
+  /* The top bar is black in both modes. */
+  .always-dark {
+    color-scheme: dark;
+    color: #fff;
+    --color-page: #101010;
+    --color-line: #3d3d3d;
+    --color-edge: #7d7d7d;
+    --color-muted: #b9b9b9;
+    --color-strong: #ffffff;
+    --color-accent: #fdcd00;
+    --color-good: #63cf98;
+  }
+  html {
+    background: var(--color-page);
+    color: var(--color-strong);
+    scrollbar-color: var(--color-edge) var(--color-page);
+  }
+  html:not([data-theme="light"]) {
+    color-scheme: dark;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-head);
+    font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  button:not(:disabled), select, summary, label:has(input[type="checkbox"]) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-yellow);
+    color: var(--color-ink);
+  }
+}
+
+/* A 45 degree corner, like the edge of a loading ramp. */
+@utility cut {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.75rem), calc(100% - 0.75rem) 100%, 0 100%);
+}
+@utility cut-lg {
+  clip-path: polygon(0 0, calc(100% - 1.75rem) 0, 100% 1.75rem, 100% 100%, 0 100%);
+}
+/* Marks example data that must not be used for real quotes. */
+@utility hazard {
+  background: repeating-linear-gradient(-45deg, var(--color-yellow) 0 0.5rem, var(--color-ink) 0.5rem 1rem);
+}
+@utility link {
+  color: var(--color-accent);
+  text-decoration: underline 1.5px var(--color-underline);
+  text-underline-offset: 4px;
+  &:hover {
+    text-decoration-thickness: 3px;
+  }
+}
+/* The price is the number people look for, so in light mode it gets a yellow box. */
+@utility price {
+  color: var(--color-accent);
+  [data-theme="light"] & {
+    background: var(--color-yellow);
+    box-shadow: 0 0 0 0.25rem var(--color-yellow);
+  }
+}
+@utility field {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.375rem 0.625rem;
+  background: var(--color-page);
+  border: 1px solid var(--color-edge);
+  color: var(--color-strong);
+  [data-theme="light"] & {
+    background: var(--color-panel);
+  }
+  &::placeholder {
+    color: var(--color-muted);
+  }
+  &:hover {
+    border-color: var(--color-strong);
+  }
+  &:focus-visible {
+    outline-offset: 0;
+    border-color: var(--color-accent);
+  }
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+/* The cargo is lowered onto the trailer once the email has been read. */
+@keyframes lower {
+  from {
+    transform: translateY(-2.5rem);
+    opacity: 0;
+  }
+}
+@keyframes mark {
+  from {
+    background-size: 0% 100%;
+  }
+}
+@utility lowered {
+  animation: lower 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@utility marker {
+  color: var(--color-ink);
+  background: linear-gradient(var(--color-yellow), var(--color-yellow)) no-repeat 0 0 / 100% 100%;
+  animation: mark 0.5s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
