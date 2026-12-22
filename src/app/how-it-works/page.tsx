@@ -18,6 +18,8 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+const EXAMPLES = "https://github.com/EagleDing2023/heavy-haul-quote-assistant/blob/main/docs/Example_Emails.md";
+
 const Source = ({ href, children }: { href: string; children: ReactNode }) => <a href={href} target="_blank" rel="noreferrer" className="link">{children}</a>;
 
 export default function Page() {
@@ -35,6 +37,17 @@ export default function Page() {
       <div>
         <Heading level={1}>How it works</Heading>
         <p className="mt-5 max-w-3xl text-lg">AI reads the email. Ordinary code does everything that must be exact. A person makes the decision.</p>
+
+        <figure className="mt-8 max-w-4xl">
+          <video controls playsInline preload="metadata" poster="/walkthrough.jpg" width={1920} height={1080} aria-label="Walkthrough of the app" className="block h-auto w-full border border-line">
+            <source src="/walkthrough.mp4" type="video/mp4" />
+            {/* The words are in the picture too, so these stay off until someone turns them on. */}
+            <track kind="captions" src="/walkthrough.vtt" srcLang="en" label="English" />
+          </video>
+          <figcaption className="mt-3 max-w-3xl text-muted">
+            One made-up request, from the customer&apos;s email to the reply you approve. To try it yourself, copy one of these <Source href={EXAMPLES}>example emails</Source> and paste it into New quote.
+          </figcaption>
+        </figure>
       </div>
 
       <ol className="max-w-5xl border-b border-line">

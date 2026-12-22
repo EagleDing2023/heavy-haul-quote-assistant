@@ -51,3 +51,24 @@ test("works with only a keyboard", async ({ page }) => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "New quote" })).toBeFocused();
 });
+
+test("shows new visitors the walkthrough video", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Watch the video" }).click();
+  await expect(page).toHaveURL("/how-it-works");
+  await expect(page.getByRole("link", { name: "Watch the video" })).toHaveCount(0);
+  const video = page.getByLabel("Walkthrough of the app");
+  await expect(video).toBeInViewport();
+  const result = await video.evaluate(async (v: HTMLVideoElement) => {
+    v.muted = true;
+    await v.play();
+    v.currentTime = 60;
+    await new Promise((done) => v.addEventListener("seeked", done, { once: true }));
+    await new Promise((done) => setTimeout(done, 500));
+    const track = v.textTracks[0]!;
+    track.mode = "hidden";
+    for (let i = 0; i < 40 && !track.cues?.length; i++) await new Promise((done) => setTimeout(done, 50));
+    return { seconds: Math.round(v.duration), width: v.videoWidth, moving: v.currentTime > 60 && !v.paused, captions: track.cues?.length ?? 0, cover: (await fetch(v.poster)).status };
+  });
+  expect(result).toEqual({ seconds: 98, width: 1920, moving: true, captions: 39, cover: 200 });
+});

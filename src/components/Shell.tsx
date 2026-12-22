@@ -54,6 +54,7 @@ function AiLight() {
 
 function ExampleBanner() {
   const { data } = useApp();
+  const path = usePathname();
   const rates = data.settings.usingExampleRates;
   const jobs = data.usingExampleJobs;
   if (!rates && !jobs) return null;
@@ -63,6 +64,7 @@ function ExampleBanner() {
       <p className="px-4 py-2">
         Prices here are examples. {rates && <>Add your own <Link href="/rates" className="link">rates</Link>{jobs ? " and " : " to get real ones."}</>}
         {jobs && <>{!rates && "Add your own "}<Link href="/past-jobs" className="link">past jobs</Link> to get real ones.</>}
+        {path !== "/how-it-works" && <> New here? <Link href="/how-it-works" className="link">Watch the video</Link>.</>}
       </p>
     </aside>
   );

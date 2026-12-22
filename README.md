@@ -4,13 +4,15 @@ Turns a customer's email into a checked price quote for an oversize or overweigh
 
 **AI reads the email. Ordinary code does everything that must be exact. A person sets the price and sends the reply.**
 
-![The app open on a request to move a transformer: a scale drawing of the load on a trailer, the missing height, the permit, the escorts and a suggested price.](docs/screenshot.png)
+https://github.com/user-attachments/assets/e1209915-8f18-4323-91ea-bd174e356e38
 
-**[Try it live](https://heavy-haul-quote-assistant.vercel.app).** No account needed. Your quotes are saved only in your own browser. New emails are read by an online AI, so don't paste real customer emails there.
+**[Try it live](https://heavy-haul-quote-assistant.vercel.app).** No account needed. Copy one of the [example emails](docs/Example_Emails.md) and paste it into New quote. Each one says what you should see. Your quotes are saved only in your own browser. New emails are read by an online AI, so don't paste real customer emails there.
 
 The emails, companies, past jobs and rates in it are made up. Only the diesel price and Ontario's rules and fees are real.
 
 ## How it works
+
+![The app open on a request to move a transformer: a scale drawing of the load on a trailer, the missing height, the permit, the escorts and a suggested price.](docs/screenshot.png)
 
 1. **AI copies.** It copies names, places, sizes and weights out of the email, word for word. It never does math and never sees a price.
 2. **Code checks the AI.** Every answer must really be in the email, or it is thrown out. Unclear units, rough numbers and contradictions are flagged.
@@ -87,6 +89,7 @@ The database tests run [`supabase/schema.sql`](supabase/schema.sql) in a small r
 | `evals` | The AI tests |
 | `tests`, `browser-tests` | The other tests |
 | `supabase` | The shared database |
+| `docs`, `public` | The example emails, the screenshot and the video |
 
 Built with Next.js, React, TypeScript and Tailwind CSS.
 
