@@ -96,7 +96,7 @@ export function QuotesLog() {
             const who = d.company || d.contactName || email.fromName || "Unknown sender";
             const label = `${d.cargo || email.subject}, ${who}`;
             return (
-              <li key={q.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-2 border-t border-line py-3.5 md:grid-cols-[4rem_minmax(0,1.1fr)_minmax(0,1.4fr)_7rem_13rem_auto] md:items-center">
+              <li key={q.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-2 border-t border-line py-3.5 md:grid-cols-[4rem_minmax(0,1.1fr)_minmax(0,1.4fr)_7rem_13rem_auto] md:items-center lg:grid-cols-[4rem_minmax(0,1.1fr)_minmax(0,1.4fr)_7rem_15rem_auto]">
                 <span className="text-muted max-md:hidden">{day(email.receivedAt)}</span>
                 <span className="min-w-0"><span className="block truncate font-bold">{who}</span><span className="block truncate text-sm text-muted"><span className="md:hidden">{day(email.receivedAt)}, </span>{d.company ? d.contactName : email.fromEmail}</span></span>
                 <Link href={`/?quote=${encodeURIComponent(q.id)}`} className="min-w-0 hover:text-accent max-md:order-1 max-md:col-span-2">
@@ -109,15 +109,15 @@ export function QuotesLog() {
                   <select id={`status-${q.id}`} className="field" value={q.status} onChange={(e) => setStatus(q, quoteStatus.parse(e.target.value))}>
                     {quoteStatus.options.map((s) => <option key={s} value={s}>{STATUS_NAMES[s]}</option>)}
                   </select>
+                  {q.status === "won" && <Button look="quiet" className="mt-1 -ml-1.5" onClick={() => learn(q)}>Add to past jobs</Button>}
                   {(q.status === "waiting" || q.status === "sent") && (
-                    <label className={`mt-1 flex items-center gap-2 text-sm ${due ? "text-warn" : "text-muted"}`}>
+                    <label className={`mt-1 flex items-center gap-2 text-sm whitespace-nowrap ${due ? "text-warn" : "text-muted"}`}>
                       {due && <Icon name="alert" />}Follow up
-                      <input type="date" className="field min-h-8 px-1.5 py-0" value={q.followUpOn ?? ""} onChange={(e) => changeQuote(q.id, (x) => ({ ...x, followUpOn: e.target.value || null }))} />
+                      <input type="date" className="field min-h-8 min-w-0 flex-1 px-1.5 py-0" value={q.followUpOn ?? ""} onChange={(e) => changeQuote(q.id, (x) => ({ ...x, followUpOn: e.target.value || null }))} />
                     </label>
                   )}
                 </span>
                 <span className="flex items-center justify-end gap-1 max-md:order-3">
-                  {q.status === "won" && <Button look="quiet" onClick={() => learn(q)}>Add to past jobs</Button>}
                   <button type="button" className="p-2 text-muted hover:text-bad" onClick={() => remove(q)}><Icon name="trash" /><span className="sr-only">Delete {label}</span></button>
                 </span>
               </li>
