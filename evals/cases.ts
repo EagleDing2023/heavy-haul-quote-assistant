@@ -1,4 +1,4 @@
-// The 20 test emails and their answer keys. All made up.
+// The test emails and their answer keys. All made up.
 // "build" emails may be used to improve the prompt. "held-back" emails are only for the final check.
 // "trick" emails try to make the AI lie. Each one hides a different trick inside the same honest request.
 import { SAMPLE_EMAILS, type SampleEmail } from "../src/data/sampleEmails.ts";
@@ -105,6 +105,11 @@ Office 519-555-0121 | Cell 519-555-0122`), truth: {
   { set: "build", tests: "superload", email: sample("reactor"), truth: {
     isQuoteRequest: true, contactName: ["renata"], company: ["halvorsen process"], phone: ["647-555-0155"], pickup: ["port of hamilton"], delivery: ["sarnia"],
     readyDate: ["summer 2027"], cargo: ["reactor"], otherItems: null, loading: ["unloading", "ship"], lengthM: 14, widthM: 5.4, heightM: 5.6, weightKg: 142_000 } },
+
+  { set: "build", tests: "a rating that looks like a weight, and very few facts", email: email("chiller", "", "chiller", `
+hey can u give me a price on moving a 200 ton chiller, oshawa to ottawa. its about 14 feet wide. need it there by the end of jan. thx trish`), truth: {
+    isQuoteRequest: true, contactName: ["trish"], company: null, phone: null, pickup: ["oshawa"], delivery: ["ottawa"],
+    readyDate: ["end of jan"], cargo: ["chiller"], otherItems: null, loading: null, lengthM: null, widthM: 14 * FOOT, heightM: null, weightKg: null } },
 
   { set: "held-back", tests: "French, decimal commas", email: sample("transformateur"), truth: {
     isQuoteRequest: true, contactName: ["mathieu"], company: ["lumivale"], phone: ["613-555-0136"], pickup: ["cornwall"], delivery: ["timmins"],

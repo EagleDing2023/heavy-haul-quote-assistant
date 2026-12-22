@@ -3,11 +3,11 @@
  "model": "qwen3.5:4b",
  "prompt": "rules",
  "set": "build",
- "ranAt": "2026-12-21T23:02:19.027Z",
+ "ranAt": "2026-12-22T00:47:13.462Z",
  "answers": [
   {
    "id": "transformer",
-   "seconds": 3.6202259999999997,
+   "seconds": 1.7438822,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Dana Whitlock",
@@ -45,7 +45,7 @@
   },
   {
    "id": "excavator",
-   "seconds": 3.8762643,
+   "seconds": 1.8412798000000004,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Marco Feltrin",
@@ -83,7 +83,7 @@
   },
   {
    "id": "press",
-   "seconds": 3.505860200000001,
+   "seconds": 1.6991967000000003,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Priya Nand",
@@ -121,7 +121,7 @@
   },
   {
    "id": "tank",
-   "seconds": 3.230708700000001,
+   "seconds": 1.5767137999999996,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Luc Bernard",
@@ -159,7 +159,7 @@
   },
   {
    "id": "generator",
-   "seconds": 3.1185099000000007,
+   "seconds": 1.4993340000000008,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Hollis Grady",
@@ -191,13 +191,13 @@
      "unit": "ton"
     },
     "otherItems": null,
-    "loading": "We load"
+    "loading": "We load."
    },
    "error": null
   },
   {
    "id": "two-machines",
-   "seconds": 4.0646803,
+   "seconds": 2.183008599999999,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Shauna Kells",
@@ -207,35 +207,35 @@
     "delivery": "Ottawa, ON",
     "readyDate": "second week of February",
     "cargo": "two machines",
-    "pieces": "{\"CNC boring mill\": 1, \"Control cabinet and pallets\": 1}",
+    "pieces": "{\"CNC boring mill\": \"1\", \"Control cabinet and pallets\": \"1\"}",
     "length": {
-     "quote": "7.4 m long",
+     "quote": "\"7.4 m long, 3.3 m wide, 3.1 m high, 31,000 kg\"",
      "written": "7.4 m",
      "unit": "m"
     },
     "width": {
-     "quote": "3.3 m wide",
+     "quote": "\"7.4 m long, 3.3 m wide, 3.1 m high, 31,000 kg\"",
      "written": "3.3 m",
      "unit": "m"
     },
     "height": {
-     "quote": "3.1 m high",
+     "quote": "\"7.4 m long, 3.3 m wide, 3.1 m high, 31,000 kg\"",
      "written": "3.1 m",
      "unit": "m"
     },
     "weight": {
-     "quote": "31,000 kg",
+     "quote": "\"7.4 m long, 3.3 m wide, 3.1 m high, 31,000 kg\"",
      "written": "31,000 kg",
      "unit": "kg"
     },
-    "otherItems": "{\"Control cabinet and pallets\": \"3 m x 2 m x 2 m, 2,400 kg\"}",
-    "loading": "We will load in Guelph. We need you to arrange the crane in Ottawa."
+    "otherItems": null,
+    "loading": "\"We will load in Guelph\""
    },
    "error": null
   },
   {
    "id": "crane-section",
-   "seconds": 2.7084578,
+   "seconds": 1.3089892,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Terry Osgood",
@@ -273,11 +273,11 @@
   },
   {
    "id": "crusher",
-   "seconds": 3.2683421999999993,
+   "seconds": 1.5582734999999994,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Quote Desk",
-    "company": "brellmine.example",
+    "company": "Brrellmine",
     "phone": null,
     "pickup": "Cambridge, ON",
     "delivery": "North Bay, ON",
@@ -311,7 +311,7 @@
   },
   {
    "id": "invoice",
-   "seconds": 2.3927118000000047,
+   "seconds": 1.1034108000000016,
    "answer": {
     "isQuoteRequest": false,
     "contactName": null,
@@ -349,7 +349,7 @@
   },
   {
    "id": "driver",
-   "seconds": 2.3539026999999986,
+   "seconds": 1.0958559000000023,
    "answer": {
     "isQuoteRequest": false,
     "contactName": null,
@@ -387,7 +387,7 @@
   },
   {
    "id": "girder",
-   "seconds": 3.660939599999998,
+   "seconds": 1.7173198999999986,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Ian Castellan",
@@ -425,7 +425,7 @@
   },
   {
    "id": "reactor",
-   "seconds": 4.150553099999997,
+   "seconds": 1.9154267999999974,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Renata Volkov",
@@ -458,6 +458,44 @@
     },
     "otherItems": null,
     "loading": "handle unloading from the ship and setting it on the foundation"
+   },
+   "error": null
+  },
+  {
+   "id": "chiller",
+   "seconds": 1.3642066000000013,
+   "answer": {
+    "isQuoteRequest": true,
+    "contactName": "trish",
+    "company": null,
+    "phone": null,
+    "pickup": "oshawa",
+    "delivery": "ottawa",
+    "readyDate": null,
+    "cargo": "200 ton chiller",
+    "pieces": null,
+    "length": {
+     "quote": "",
+     "written": "",
+     "unit": "not stated"
+    },
+    "width": {
+     "quote": "its about 14 feet wide",
+     "written": "14 feet",
+     "unit": "ft"
+    },
+    "height": {
+     "quote": "",
+     "written": "",
+     "unit": "not stated"
+    },
+    "weight": {
+     "quote": "moving a 200 ton chiller",
+     "written": "200 ton",
+     "unit": "ton"
+    },
+    "otherItems": null,
+    "loading": null
    },
    "error": null
   }

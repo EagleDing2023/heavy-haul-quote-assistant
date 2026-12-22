@@ -8,6 +8,7 @@ import { GET as getMailbox, POST as postMailbox } from "../src/app/api/mailbox/r
 import { POST as readEmail } from "../src/app/api/read-email/route.ts";
 import { GET as getStatus } from "../src/app/api/status/route.ts";
 import { isFromThisApp, isOnThisComputer, rateLimiter, readJson, TooBigError } from "../src/lib/http.ts";
+import { aiStatus } from "../src/lib/aiStatus.ts";
 import { AiError, askAi, setupFromEnv } from "../src/lib/reader/askAi.ts";
 import { readingSchema, type Email } from "../src/lib/types.ts";
 
@@ -33,7 +34,7 @@ beforeAll(async () => {
     req.on("data", (d) => (text += d));
     req.on("end", () => {
       if (req.url === "/api/tags") return void res.end(JSON.stringify({ models: [{ name: "test-model" }] }));
-      asked.push(JSON.parse(text));
+      if (req.method === "POST") asked.push(JSON.parse(text));
       const { status = 200, body, waitMs = 0 } = answer();
       setTimeout(() => { res.statusCode = status; res.end(body); }, waitMs);
     });
@@ -98,7 +99,7 @@ describe("reading an email through the server", () => {
     answer = says('{"isQuoteRequest":true}');
     expect(await errorOf(await readEmail(request("/api/read-email", { body: email })))).toMatchObject({ status: 502, error: expect.stringMatching(/missing parts/) });
     answer = says(good.slice(0, 200), "length");
-    expect(await errorOf(await readEmail(request("/api/read-email", { body: email })))).toMatchObject({ status: 502, error: expect.stringMatching(/too long/) });
+    expect(await errorOf(await readEmail(request("/api/read-email", { body: email })))).toMatchObject({ status: 502, error: expect.stringMatching(/cut off or garbled/) });
     answer = () => ({ status: 404, body: "" });
     expect(await errorOf(await readEmail(request("/api/read-email", { body: email })))).toMatchObject({ status: 502, error: expect.stringMatching(/isn't installed/) });
     process.env.OLLAMA_ADDRESS = "http://127.0.0.1:1";
@@ -120,6 +121,20 @@ describe("the status light", () => {
     expect(await status()).toMatchObject({ ai: { ready: false, problem: expect.stringMatching(/isn't installed/) } });
     process.env.OLLAMA_ADDRESS = "http://127.0.0.1:1";
     expect(await status()).toMatchObject({ ai: { ready: false, problem: expect.stringMatching(/isn't running/) } });
+  });
+  it("notices an online key that expired or ran out of money, but not a short hiccup", async () => {
+    const online = (where = address) => aiStatus({ provider: "openrouter", model: "some/model", key: "k", address: where });
+    answer = () => ({ body: '{"data":{"limit_remaining":4.6}}' });
+    expect(await online()).toEqual({ ready: true, model: "some/model", where: "online", problem: null });
+    answer = () => ({ body: '{"data":{"limit_remaining":null}}' });
+    expect(await online()).toMatchObject({ ready: true });
+    answer = () => ({ body: '{"data":{"limit_remaining":0}}' });
+    expect(await online()).toMatchObject({ ready: false, problem: expect.stringMatching(/out of credit/) });
+    answer = () => ({ status: 401, body: '{"error":{"message":"User not found."}}' });
+    expect(await online()).toMatchObject({ ready: false, problem: expect.stringMatching(/expired/) });
+    answer = () => ({ status: 500, body: "oops" });
+    expect(await online()).toMatchObject({ ready: true });
+    expect(await online("http://127.0.0.1:1")).toMatchObject({ ready: true });
   });
   it("never tells the browser the AI key", async () => {
     Object.assign(process.env, { AI_PROVIDER: "openrouter", AI_MODEL: "some/model", OPENROUTER_API_KEY: "sk-very-secret" });

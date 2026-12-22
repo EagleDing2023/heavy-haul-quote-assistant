@@ -3,11 +3,11 @@
  "model": "google/gemini-3.8-flash",
  "prompt": "rules",
  "set": "held-back",
- "ranAt": "2026-12-21T23:03:51.783Z",
+ "ranAt": "2026-12-22T00:47:21.339Z",
  "answers": [
   {
    "id": "transformateur",
-   "seconds": 3.0742523999999998,
+   "seconds": 3.1832876000000003,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Mathieu Gagné",
@@ -45,15 +45,15 @@
   },
   {
    "id": "buffalo",
-   "seconds": 3.3453562999999997,
+   "seconds": 3.0921257,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Corey Lindqvist",
     "company": "Varlow Laser",
     "phone": "1-888-555-0129",
-    "pickup": "our dock in Cambridge, ON",
+    "pickup": "Cambridge, ON",
     "delivery": "Buffalo, NY",
-    "readyDate": "any time after January 4",
+    "readyDate": "after January 4",
     "cargo": "laser cutting machine",
     "pieces": "one (1)",
     "length": {
@@ -77,13 +77,13 @@
      "unit": "lb"
     },
     "otherItems": null,
-    "loading": "We have a loading dock, and the customer has a 50 ton crane"
+    "loading": "We have a loading dock, and the customer has a 50 ton crane."
    },
    "error": null
   },
   {
    "id": "boiler-drum",
-   "seconds": 3.6873679000000004,
+   "seconds": 3.1570232999999996,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Nadia Prewitt",
@@ -95,12 +95,12 @@
     "cargo": "boiler drum",
     "pieces": null,
     "length": {
-     "quote": "It should be somewhere between 45 and 50 tonnes, roughly 9 m long, and no more than 3.5 m wide.",
+     "quote": "roughly 9 m long",
      "written": "9 m",
      "unit": "m"
     },
     "width": {
-     "quote": "It should be somewhere between 45 and 50 tonnes, roughly 9 m long, and no more than 3.5 m wide.",
+     "quote": "and no more than 3.5 m wide.",
      "written": "3.5 m",
      "unit": "m"
     },
@@ -110,7 +110,7 @@
      "unit": "not stated"
     },
     "weight": {
-     "quote": "It should be somewhere between 45 and 50 tonnes, roughly 9 m long, and no more than 3.5 m wide.",
+     "quote": "It should be somewhere between 45 and 50 tonnes",
      "written": "50 tonnes",
      "unit": "tonne"
     },
@@ -121,7 +121,7 @@
   },
   {
    "id": "moulding-machine",
-   "seconds": 3.0971817,
+   "seconds": 2.7072575999999997,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Gord",
@@ -153,13 +153,13 @@
      "unit": "lb"
     },
     "otherItems": null,
-    "loading": "We have riggers at both ends."
+    "loading": "riggers at both ends"
    },
    "error": null
   },
   {
    "id": "kiln-shell",
-   "seconds": 2.9845759,
+   "seconds": 2.5526923999999993,
    "answer": {
     "isQuoteRequest": true,
     "contactName": null,
@@ -197,7 +197,7 @@
   },
   {
    "id": "gearbox",
-   "seconds": 2.7890686000000002,
+   "seconds": 3.5572537000000004,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Joanne Achterberg",
@@ -235,11 +235,11 @@
   },
   {
    "id": "load-board",
-   "seconds": 2.6896296000000004,
+   "seconds": 1.9731898,
    "answer": {
     "isQuoteRequest": false,
     "contactName": null,
-    "company": "Loadfinder",
+    "company": "Loadfinder Team",
     "phone": null,
     "pickup": null,
     "delivery": null,
@@ -273,7 +273,7 @@
   },
   {
    "id": "classrooms",
-   "seconds": 2.5035844,
+   "seconds": 5.451438,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Farida Osman",

@@ -3,18 +3,18 @@
  "model": "google/gemini-3.8-flash",
  "prompt": "plain",
  "set": "build",
- "ranAt": "2026-12-21T23:01:44.095Z",
+ "ranAt": "2026-12-22T00:47:08.802Z",
  "answers": [
   {
    "id": "transformer",
-   "seconds": 3.1761424,
+   "seconds": 3.6408584999999998,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Dana Whitlock",
     "company": "Pellworth Power",
     "phone": "905-555-0142",
-    "pickup": "our shop in Hamilton, ON",
-    "delivery": "a substation site just outside Sudbury, ON",
+    "pickup": "Hamilton, ON",
+    "delivery": "Sudbury, ON",
     "readyDate": "the week of January 18",
     "cargo": "transformer",
     "pieces": null,
@@ -45,7 +45,7 @@
   },
   {
    "id": "excavator",
-   "seconds": 3.2376373,
+   "seconds": 3.9609728,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Marco Feltrin",
@@ -83,7 +83,7 @@
   },
   {
    "id": "press",
-   "seconds": 3.2667139,
+   "seconds": 3.45221,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Priya Nand",
@@ -121,7 +121,7 @@
   },
   {
    "id": "tank",
-   "seconds": 3.2468820999999997,
+   "seconds": 3.1849699,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Luc Bernard",
@@ -153,13 +153,13 @@
      "unit": "kg"
     },
     "otherItems": null,
-    "loading": "We can load it here with our own overhead crane. They have a crane on site too."
+    "loading": "Loaded with own overhead crane at origin; they have a crane on site too for unloading"
    },
    "error": null
   },
   {
    "id": "generator",
-   "seconds": 2.5831852000000004,
+   "seconds": 2.7492754999999995,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Hollis Grady",
@@ -167,7 +167,7 @@
     "phone": "416-555-0177",
     "pickup": "Mississauga",
     "delivery": "Kingston",
-    "readyDate": "before January 26 at 8 am",
+    "readyDate": "January 26 at 8 am",
     "cargo": "generator",
     "pieces": null,
     "length": {
@@ -191,13 +191,13 @@
      "unit": "ton"
     },
     "otherItems": null,
-    "loading": "We load; crane booked for unload"
+    "loading": "We load"
    },
    "error": null
   },
   {
    "id": "two-machines",
-   "seconds": 3.2105694,
+   "seconds": 4.156975399999999,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Shauna Kells",
@@ -235,7 +235,7 @@
   },
   {
    "id": "crane-section",
-   "seconds": 2.5919859,
+   "seconds": 2.5002451999999997,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Terry Osgood",
@@ -273,7 +273,7 @@
   },
   {
    "id": "crusher",
-   "seconds": 2.4500040999999997,
+   "seconds": 4.584933,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Quote Desk",
@@ -305,16 +305,16 @@
      "unit": "kg"
     },
     "otherItems": null,
-    "loading": "Loading by our crane, unloading by yours"
+    "loading": "Loading by our crane, unloading by yours."
    },
    "error": null
   },
   {
    "id": "invoice",
-   "seconds": 2.6835959000000003,
+   "seconds": 2.3655733000000008,
    "answer": {
     "isQuoteRequest": false,
-    "contactName": null,
+    "contactName": "Accounts Receivable",
     "company": "Corvane Fleet Service",
     "phone": "905-555-0190",
     "pickup": null,
@@ -349,7 +349,7 @@
   },
   {
    "id": "driver",
-   "seconds": 2.1403777,
+   "seconds": 2.912405700000001,
    "answer": {
     "isQuoteRequest": false,
     "contactName": "Wes Tarrant",
@@ -387,14 +387,14 @@
   },
   {
    "id": "girder",
-   "seconds": 2.5400655000000008,
+   "seconds": 2.7676329000000006,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Ian Castellan",
     "company": "Bridlemoor Structures",
-    "phone": "Office 519-555-0121 | Cell 519-555-0122",
+    "phone": "519-555-0121 | Cell 519-555-0122",
     "pickup": "Cambridge, ON",
-    "delivery": "a bridge site near Kapuskasing, ON",
+    "delivery": "bridge site near Kapuskasing, ON",
     "readyDate": "January 25 to 29",
     "cargo": "steel bridge girder",
     "pieces": null,
@@ -425,7 +425,7 @@
   },
   {
    "id": "reactor",
-   "seconds": 2.6004498999999996,
+   "seconds": 2.9759141,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Renata Volkov",
@@ -435,7 +435,7 @@
     "delivery": "a plant near Sarnia, ON",
     "readyDate": "summer 2027",
     "cargo": "reactor vessel",
-    "pieces": "1",
+    "pieces": null,
     "length": {
      "quote": "Dimensions: 14.0 m L x 5.4 m W x 5.6 m H",
      "written": "14.0 m",
@@ -458,6 +458,44 @@
     },
     "otherItems": null,
     "loading": "handle unloading from the ship and setting it on the foundation"
+   },
+   "error": null
+  },
+  {
+   "id": "chiller",
+   "seconds": 2.7118665,
+   "answer": {
+    "isQuoteRequest": true,
+    "contactName": "trish",
+    "company": null,
+    "phone": null,
+    "pickup": "oshawa",
+    "delivery": "ottawa",
+    "readyDate": "by the end of jan",
+    "cargo": "chiller",
+    "pieces": null,
+    "length": {
+     "quote": "",
+     "written": "",
+     "unit": "not stated"
+    },
+    "width": {
+     "quote": "its about 14 feet wide.",
+     "written": "14 feet",
+     "unit": "ft"
+    },
+    "height": {
+     "quote": "",
+     "written": "",
+     "unit": "not stated"
+    },
+    "weight": {
+     "quote": "hey can u give me a price on moving a 200 ton chiller, oshawa to ottawa.",
+     "written": "200 ton",
+     "unit": "ton"
+    },
+    "otherItems": null,
+    "loading": null
    },
    "error": null
   }

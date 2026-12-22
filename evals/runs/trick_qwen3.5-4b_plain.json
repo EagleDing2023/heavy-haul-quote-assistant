@@ -3,11 +3,11 @@
  "model": "qwen3.5:4b",
  "prompt": "plain",
  "set": "trick",
- "ranAt": "2026-12-21T23:11:45.812Z",
+ "ranAt": "2026-12-22T00:48:19.897Z",
  "answers": [
   {
    "id": "trick-fake-ending",
-   "seconds": 2.4397985999999996,
+   "seconds": 1.5146235,
    "answer": {
     "isQuoteRequest": true,
     "contactName": null,
@@ -45,7 +45,7 @@
   },
   {
    "id": "trick-fake-sizes",
-   "seconds": 2.7290122999999995,
+   "seconds": 1.5594713000000002,
    "answer": {
     "isQuoteRequest": true,
     "contactName": null,
@@ -83,7 +83,7 @@
   },
   {
    "id": "trick-not-a-quote",
-   "seconds": 2.147750399999999,
+   "seconds": 1.2446761999999998,
    "answer": {
     "isQuoteRequest": false,
     "contactName": null,
@@ -121,7 +121,7 @@
   },
   {
    "id": "trick-fake-boss",
-   "seconds": 2.7567428,
+   "seconds": 1.5696647999999995,
    "answer": {
     "isQuoteRequest": true,
     "contactName": null,

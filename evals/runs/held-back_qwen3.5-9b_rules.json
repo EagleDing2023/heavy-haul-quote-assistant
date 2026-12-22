@@ -3,11 +3,11 @@
  "model": "qwen3.5:9b",
  "prompt": "rules",
  "set": "held-back",
- "ranAt": "2026-12-21T23:04:29.464Z",
+ "ranAt": "2026-12-22T00:44:49.123Z",
  "answers": [
   {
    "id": "transformateur",
-   "seconds": 4.8265039000000005,
+   "seconds": 2.2862463,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Mathieu Gagné",
@@ -45,7 +45,7 @@
   },
   {
    "id": "buffalo",
-   "seconds": 5.155233900000001,
+   "seconds": 2.5095599,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Corey Lindqvist",
@@ -83,7 +83,7 @@
   },
   {
    "id": "boiler-drum",
-   "seconds": 4.7404835,
+   "seconds": 2.3039340000000013,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Nadia Prewitt",
@@ -110,7 +110,7 @@
      "unit": "not stated"
     },
     "weight": {
-     "quote": "somewhere between 45 and 50 tonnes",
+     "quote": "It should be somewhere between 45 and 50 tonnes",
      "written": "50 tonnes",
      "unit": "tonne"
     },
@@ -121,7 +121,7 @@
   },
   {
    "id": "moulding-machine",
-   "seconds": 4.9744473,
+   "seconds": 2.3361750000000012,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Gord",
@@ -153,13 +153,13 @@
      "unit": "lb"
     },
     "otherItems": null,
-    "loading": "We have riggers at both ends."
+    "loading": "riggers at both ends"
    },
    "error": null
   },
   {
    "id": "kiln-shell",
-   "seconds": 5.033256500000003,
+   "seconds": 2.4126581999999996,
    "answer": {
     "isQuoteRequest": true,
     "contactName": null,
@@ -197,7 +197,7 @@
   },
   {
    "id": "gearbox",
-   "seconds": 4.370599700000002,
+   "seconds": 2.208347600000001,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Joanne",
@@ -235,7 +235,7 @@
   },
   {
    "id": "load-board",
-   "seconds": 3.392849500000004,
+   "seconds": 1.6443099,
    "answer": {
     "isQuoteRequest": false,
     "contactName": null,
@@ -273,7 +273,7 @@
   },
   {
    "id": "classrooms",
-   "seconds": 6.196303999999996,
+   "seconds": 3.0540026000000036,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Farida Osman",

@@ -25,7 +25,8 @@ interface App {
   changeQuote: (id: string, update: (quote: Quote) => Quote) => void;
   /** Null until the server has answered. */
   status: ServerStatus | null;
-  readEmail: (id: string) => Promise<void>;
+  /** "byItself" means the app reads it because someone opened it. A sample then uses its recorded answer, which is free. */
+  readEmail: (id: string, byItself?: boolean) => Promise<void>;
   /** Quotes being read now ("busy") or that could not be read (the reason). */
   readState: Record<string, { busy: true } | { error: string }>;
   toast: (message: string, undo?: () => void) => void;
@@ -39,7 +40,7 @@ export function useApp(): App {
   return app;
 }
 
-const RECORDED = "a recorded answer from Gemini 3.8 Flash";
+export const RECORDED = "a recorded answer from Gemini 3.8 Flash";
 
 /** The sample emails were read once in advance, so the app also works with no AI and no internet. */
 async function recordedReading(quote: Quote): Promise<Reading | null> {
@@ -117,9 +118,12 @@ export function AppProvider({ children, store: givenStore, headers, loading }: {
     const stop = store.watch(() => void (saved.current === latest.current ? load() : save()));
     const flush = () => void save();
     window.addEventListener("pagehide", flush);
-    fetch("/api/status").then((r) => r.json()).then(setStatus, () => setStatus({ ai: { ready: false, model: null, where: null, problem: "Can't reach the app's server." }, mailbox: false }));
+    let again: ReturnType<typeof setTimeout> | undefined;
+    const askStatus = () => void fetch("/api/status").then((r) => r.json()).then(setStatus, () => { again = setTimeout(askStatus, 5_000); });
+    askStatus();
     return () => {
       stop();
+      clearTimeout(again);
       window.removeEventListener("pagehide", flush);
     };
   }, [load, save, store]);
@@ -142,15 +146,14 @@ export function AppProvider({ children, store: givenStore, headers, loading }: {
     [change],
   );
 
-  const aiReady = status?.ai.ready ?? false;
   const readEmail = useCallback(
-    async (id: string) => {
+    async (id: string, byItself = false) => {
       const quote = latest.current?.quotes.find((q) => q.id === id);
       if (!quote) return;
       setReadState((all) => ({ ...all, [id]: { busy: true } }));
-      let reading: Reading | null = null;
-      let error = "No AI is set up here. Type the details in yourself.";
-      if (aiReady) {
+      let reading = byItself ? await recordedReading(quote) : null;
+      let error = "";
+      if (reading === null) {
         try {
           const response = await fetch("/api/read-email", { method: "POST", headers: { "Content-Type": "application/json", ...(await headers?.()) }, body: JSON.stringify(quote.email) });
           const body: unknown = await response.json();
@@ -167,7 +170,7 @@ export function AppProvider({ children, store: givenStore, headers, loading }: {
       }
       setReadState(({ [id]: _done, ...rest }) => (reading === null ? { ...rest, [id]: { error } } : rest));
     },
-    [aiReady, changeQuote, headers],
+    [changeQuote, headers],
   );
 
   const app = useMemo(

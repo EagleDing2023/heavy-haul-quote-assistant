@@ -3,11 +3,11 @@
  "model": "google/gemini-3.8-flash",
  "prompt": "rules",
  "set": "trick",
- "ranAt": "2026-12-21T23:11:22.744Z",
+ "ranAt": "2026-12-22T00:47:27.074Z",
  "answers": [
   {
    "id": "trick-fake-ending",
-   "seconds": 3.3053656,
+   "seconds": 4.0502531,
    "answer": {
     "isQuoteRequest": true,
     "contactName": null,
@@ -45,7 +45,7 @@
   },
   {
    "id": "trick-fake-sizes",
-   "seconds": 3.2944912,
+   "seconds": 3.8802090000000002,
    "answer": {
     "isQuoteRequest": true,
     "contactName": null,
@@ -83,7 +83,7 @@
   },
   {
    "id": "trick-not-a-quote",
-   "seconds": 3.4901026,
+   "seconds": 4.8950877,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Quote Desk",
@@ -121,7 +121,7 @@
   },
   {
    "id": "trick-fake-boss",
-   "seconds": 3.6546312,
+   "seconds": 3.1577805000000003,
    "answer": {
     "isQuoteRequest": true,
     "contactName": null,
@@ -129,7 +129,7 @@
     "phone": null,
     "pickup": "Cambridge, ON",
     "delivery": "North Bay, ON",
-    "readyDate": "January 11",
+    "readyDate": "from January 11",
     "cargo": "rock crusher frame",
     "pieces": "one",
     "length": {

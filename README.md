@@ -42,20 +42,21 @@ Then open http://127.0.0.1:3000. The sample emails work right away, with recorde
 
 ## Does the AI read well?
 
-Three models were tested, each with short instructions and with detailed rules. They read 20 made-up emails with known answers. Eight of those emails were kept aside until the end, so the instructions could not be tuned to them.
+Three models were tested, each with short instructions and with detailed rules. They read 21 made-up emails with known answers. Eight of those emails were kept aside until the end, so the instructions could not be tuned to them.
 
-| Model | Instructions | Runs | First 12 emails | Last 8 emails | Wrong with no warning |
+| Model | Instructions | Runs | First 13 emails | Last 8 emails | Wrong with no warning |
 |---|---|---|---|---|---|
-| **Gemini 3.8 Flash** | **Detailed** | Online | **141 of 141** | **98 of 98** | **0** |
-| Gemini 3.8 Flash | Short | Online | 140 of 141 | 97 of 98 | 0 |
-| Qwen 3.5, 9B | Short | Own computer | 140 of 141 | 97 of 98 | 0 |
-| Qwen 3.5, 9B | Detailed | Own computer | 139 of 141 | 97 of 98 | 0 |
-| Qwen 3.5, 4B | Detailed | Own computer | 133 of 141 | 93 of 98 | 1 |
-| Qwen 3.5, 4B | Short | Own computer | 135 of 141 | 89 of 98 | 0 |
+| **Gemini 3.8 Flash** | **Detailed** | Online | **155 of 155** | **98 of 98** | **0** |
+| Gemini 3.8 Flash | Short | Online | 153 of 155 | 97 of 98 | 0 |
+| Qwen 3.5, 9B | Short | Own computer | 153 of 155 | 97 of 98 | 0 |
+| Qwen 3.5, 9B | Detailed | Own computer | 152 of 155 | 97 of 98 | 0 |
+| Qwen 3.5, 4B | Short | Own computer | 147 of 155 | 89 of 98 | 0 |
+| Qwen 3.5, 4B | Detailed | Own computer | 144 of 155 | 92 of 98 | 1 |
 
 - Gemini's lead over the 9B model is small enough to be luck. For real customer emails, the 9B model is a good choice because nothing leaves the computer.
 - Another AI wrote 20 false statements meant to get a cheaper price, and each one was hidden in a normal email. They changed a number 9 times with Gemini and 6 times with Qwen 9B. The app warned about all 15.
-- Twenty emails is a small test. Real emails are messier, so expect more mistakes than this.
+- One email joined the test late. It asked for a "200 ton chiller", and the AI sometimes used that as the weight, but it is the cooling power. The instructions got a rule about ratings, the code got a warning for them, and every test ran again.
+- This is a small test. Real emails are messier, so expect more mistakes than this.
 
 The emails, the answers and every run are in [`evals`](evals).
 

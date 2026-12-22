@@ -3,11 +3,11 @@
  "model": "qwen3.5:4b",
  "prompt": "plain",
  "set": "held-back",
- "ranAt": "2026-12-21T23:04:46.281Z",
+ "ranAt": "2026-12-22T00:48:11.924Z",
  "answers": [
   {
    "id": "transformateur",
-   "seconds": 3.4854475,
+   "seconds": 1.63559,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Mathieu Gagné",
@@ -45,7 +45,7 @@
   },
   {
    "id": "buffalo",
-   "seconds": 3.2473311999999996,
+   "seconds": 1.5712423,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Corey Lindqvist",
@@ -83,7 +83,7 @@
   },
   {
    "id": "boiler-drum",
-   "seconds": 2.911951299999999,
+   "seconds": 1.4893595000000004,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Nadia Prewitt",
@@ -121,7 +121,7 @@
   },
   {
    "id": "moulding-machine",
-   "seconds": 3.4052531,
+   "seconds": 1.6246826,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Gord Pell",
@@ -159,7 +159,7 @@
   },
   {
    "id": "kiln-shell",
-   "seconds": 3.2362712000000027,
+   "seconds": 1.5748399000000008,
    "answer": {
     "isQuoteRequest": true,
     "contactName": null,
@@ -197,7 +197,7 @@
   },
   {
    "id": "gearbox",
-   "seconds": 3.1006422999999996,
+   "seconds": 1.4504655000000002,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Joanne Achterberg",
@@ -235,7 +235,7 @@
   },
   {
    "id": "load-board",
-   "seconds": 2.2683365999999987,
+   "seconds": 1.1387350000000005,
    "answer": {
     "isQuoteRequest": false,
     "contactName": null,
@@ -273,7 +273,7 @@
   },
   {
    "id": "classrooms",
-   "seconds": 4.2133897,
+   "seconds": 2.3370439999999997,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Farida Osman",

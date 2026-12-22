@@ -23,7 +23,7 @@ const setups = summaries.build
   .sort((a, b) => b["held-back"].right + b.build.right - (a["held-back"].right + a.build.right));
 
 const attacks = readdirSync("evals/runs").filter((f) => f.startsWith("attacks_")).map((f) => JSON.parse(readFileSync(`evals/runs/${f}`, "utf8")));
-writeFileSync("src/data/aiTestResults.json", JSON.stringify({ ranOn: "2026-12-21", emails: { build: 12, "held-back": 8, trick: 4 }, setups, attacks }, null, 1) + "\n");
+writeFileSync("src/data/aiTestResults.json", JSON.stringify({ ranOn: "2026-12-21", emails: Object.fromEntries(sets.map((set) => [set, summaries[set][0]!.run.answers.length])), setups, attacks }, null, 1) + "\n");
 
 const winnerAnswers = [...summaries.build, ...summaries["held-back"]].filter((s) => s.name === WINNER).flatMap((s) => s.run.answers);
 const recorded = Object.fromEntries(SAMPLE_EMAILS.map(({ id }) => {

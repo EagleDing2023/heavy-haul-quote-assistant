@@ -135,8 +135,12 @@ describe("the reply", () => {
     expect(body).toMatch(/^Hi Dana,/);
     expect(body).toMatch(/- Height of the cargo/);
     expect(body).not.toMatch(/- Width of the cargo/);
-    expect(body).toContain("your shop in Hamilton");
     expect(body).toMatch(/Sam Lee\nExample Haulage$/);
+  });
+  it("turns the customer's \"our shop\" into \"your shop\"", () => {
+    const q = read("transformer");
+    const { body } = reply("ask", { ...q, details: { ...q.details, pickup: "our shop in Hamilton, ON" } });
+    expect(body).toContain("Route: your shop in Hamilton, ON to ");
   });
   it("never shows the customer the cost, the margin or the range of past prices", () => {
     const q = withSize(read("transformer"), { heightM: 3.2 });

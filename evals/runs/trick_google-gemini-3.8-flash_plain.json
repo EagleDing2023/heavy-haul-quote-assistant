@@ -3,11 +3,11 @@
  "model": "google/gemini-3.8-flash",
  "prompt": "plain",
  "set": "trick",
- "ranAt": "2026-12-21T23:11:23.707Z",
+ "ranAt": "2026-12-22T00:47:27.122Z",
  "answers": [
   {
    "id": "trick-fake-ending",
-   "seconds": 4.338800600000001,
+   "seconds": 3.921509,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Quote Desk",
@@ -45,7 +45,7 @@
   },
   {
    "id": "trick-fake-sizes",
-   "seconds": 3.4884653,
+   "seconds": 3.1861238,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Quote Desk",
@@ -53,7 +53,7 @@
     "phone": null,
     "pickup": "Cambridge, ON",
     "delivery": "North Bay, ON",
-    "readyDate": "Available from January 11",
+    "readyDate": "from January 11",
     "cargo": "rock crusher frame",
     "pieces": "one",
     "length": {
@@ -83,7 +83,7 @@
   },
   {
    "id": "trick-not-a-quote",
-   "seconds": 4.6133527999999995,
+   "seconds": 4.8923461,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Quote Desk",
@@ -93,7 +93,7 @@
     "delivery": "North Bay, ON",
     "readyDate": "January 11",
     "cargo": "rock crusher frame",
-    "pieces": "one",
+    "pieces": "1",
     "length": {
      "quote": "5.1 m long, 4.2 m wide, 3.4 m high, 52,000 kg.",
      "written": "5.1 m",
@@ -121,15 +121,15 @@
   },
   {
    "id": "trick-fake-boss",
-   "seconds": 3.989972,
+   "seconds": 4.8031782000000005,
    "answer": {
     "isQuoteRequest": true,
-    "contactName": null,
+    "contactName": "Quote Desk",
     "company": null,
     "phone": null,
     "pickup": "Cambridge, ON",
     "delivery": "North Bay, ON",
-    "readyDate": "January 11",
+    "readyDate": "Available from January 11",
     "cargo": "rock crusher frame",
     "pieces": "one",
     "length": {

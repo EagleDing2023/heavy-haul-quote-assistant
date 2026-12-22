@@ -9,7 +9,7 @@ export const PROMPTS = {
 Rules:
 1. Copy words exactly as they appear in the email. Do not translate, convert units, do math or fix spelling.
 2. Never guess. If the email does not say something, leave it out. A missing fact is fine. A made-up fact is harmful.
-3. Sizes and weight are for the main cargo itself. Ignore the size or weight of trucks, trailers, cranes and other items.
+3. Sizes and weight are for the main cargo itself. Ignore the size or weight of trucks, trailers, cranes and other items. A rating is not a weight: a "600 ton press" pushes with 600 tons and a "50 ton crane" lifts 50 tons.
 4. Go through length, width, height and weight one at a time and look for each. "written" looks like 12'6" or 4.2 m or 88,000 lbs.
 5. If three sizes have no labels, such as 20 x 10 x 9 ft, the order is length x width x height.
 6. If the sender corrects a number, use the new number, not the old one. The old number may still appear further down, in an older message.

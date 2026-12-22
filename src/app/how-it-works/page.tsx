@@ -70,7 +70,7 @@ export default function Page() {
         <p>
           Gemini with detailed rules did best, so the app uses it. The lead over the 9B model is small enough to be luck, and the 9B model is free and keeps every email on your own computer. That makes it a good choice for real customer emails.
         </p>
-        <p className="text-muted">Tested on December 21, 2026. Twenty emails is a small test. Real emails will be messier, so expect more mistakes than this.</p>
+        <p className="text-muted">Tested on December 21, 2026. This is a small test. Real emails will be messier, so expect more mistakes than this.</p>
       </Section>
 
       <Section title="When an email lies">

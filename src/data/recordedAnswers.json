@@ -4,9 +4,9 @@
   "contactName": "Dana Whitlock",
   "company": "Pellworth Power",
   "phone": "905-555-0142",
-  "pickup": "our shop in Hamilton, ON",
-  "delivery": "a substation site just outside Sudbury, ON",
-  "readyDate": "the week of January 18",
+  "pickup": "Hamilton, ON",
+  "delivery": "Sudbury, ON",
+  "readyDate": "week of January 18",
   "cargo": "transformer",
   "pieces": null,
   "length": {
@@ -39,7 +39,7 @@
   "phone": "(705) 555-0118",
   "pickup": "Barrie ON",
   "delivery": "Timmins ON",
-  "readyDate": "by Feb 2",
+  "readyDate": "Feb 2",
   "cargo": "excavator",
   "pieces": null,
   "length": {
@@ -96,7 +96,7 @@
    "unit": "lb"
   },
   "otherItems": null,
-  "loading": "Rigging is by others at both sites"
+  "loading": "Rigging is by others at both sites."
  },
  "tank": {
   "isQuoteRequest": true,
@@ -162,7 +162,7 @@
    "unit": "ton"
   },
   "otherItems": null,
-  "loading": "We load"
+  "loading": "The site has a crane booked for January 26 at 8 am, so it has to arrive before then. We load."
  },
  "crane-section": {
   "isQuoteRequest": true,
@@ -228,7 +228,7 @@
    "unit": "kg"
   },
   "otherItems": null,
-  "loading": "Loading by our crane, unloading by yours."
+  "loading": "Loading by our crane, unloading by yours"
  },
  "transformateur": {
   "isQuoteRequest": true,

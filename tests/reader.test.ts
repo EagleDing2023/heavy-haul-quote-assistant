@@ -74,6 +74,18 @@ describe("the source check", () => {
     expect(read("roughly 9 m long", { length: { quote: "roughly 9 m long", written: "9 m", unit: "m" } }).lengthM.note).toContain("approximate");
     expect(read("weighs 40 kg", { weight: { quote: "weighs 40 kg", written: "40 kg", unit: "kg" } }).weightKg.note).toContain("unusual");
   });
+  it("knows that a machine's rating is not its weight", () => {
+    const note = (line: string, written: string) => read(line, { weight: { quote: line, written, unit: /tonne/.test(line) ? "tonne" : "ton" } }).weightKg.note ?? "";
+    for (const [line, written] of [["price on moving a 200 ton chiller, oshawa to ottawa", "200 ton"], ["one 600-ton hydraulic stamping press", "600"], ["a 500 tonne injection moulding machine", "500 tonne"], ["the 50 t crane", "50 t"]] as const) {
+      expect(note(line, written), line).toMatch(/not what it weighs/);
+    }
+    for (const [line, written] of [["a 60 tonne transformer", "60 tonne"], ["It weighs 60 tons and a crane is on site", "60 tons"], ["Weight: 52 tonnes. Press is ready Monday", "52 tonnes"], ["35 ton generator, crane booked", "35 ton"]] as const) {
+      expect(note(line, written), line).not.toMatch(/not what it weighs/);
+    }
+    // A rating never counts as a second weight that contradicts the first.
+    expect(read("a 200 ton chiller, it weighs 18,000 lbs", { weight: { quote: "it weighs 18,000 lbs", written: "18,000 lbs", unit: "lb" } }).weightKg).toMatchObject({ status: "found", note: null });
+    expect(labelledSizes("90,000 lb injection moulding machine, 600 ton stamping press, 52 tonnes\npress", "weight")).toEqual(["90,000 lb", "52 tonnes"]);
+  });
   it("finds the exact place to highlight", () => {
     const email = mail(body);
     const place = findInEmail(email, "4.7 M  WIDE")!;
@@ -153,6 +165,27 @@ describe("talking to the AI", () => {
     await expect(askAi(mail("hello"), { provider: "openrouter", model: "m", key: "test-key", address }, "rules")).resolves.toEqual(blank);
     expect(auth).toBe("Bearer test-key");
     expect(sent).toMatchObject({ provider: { data_collection: "deny" } });
+  });
+  it("asks a slow online AI a second time, and uses the first good answer", async () => {
+    type Reply = { cargo?: string; delay?: number; status?: number };
+    const run = async (...replies: Reply[]) => {
+      let calls = 0;
+      const address = await fake(() => {
+        const { cargo, delay, status } = replies[calls++]!;
+        return { status, delay, json: { choices: [{ message: { content: cargo ? JSON.stringify({ ...blank, cargo }) : "{cut off" } }] } };
+      });
+      const answer = askAi(mail("hello"), { provider: "openrouter", model: "m", key: "k", address }, "rules", 2_000, 100);
+      const used = await answer.then((a) => a.cargo, (e: AiError) => e.kind);
+      server!.closeAllConnections();
+      return { used, calls };
+    };
+    expect(await run({ cargo: "quick" })).toEqual({ used: "quick", calls: 1 });
+    expect(await run({ cargo: "slow", delay: 900 }, { cargo: "second" })).toEqual({ used: "second", calls: 2 });
+    expect(await run({ cargo: "slow", delay: 300 }, { cargo: "slower", delay: 900 })).toEqual({ used: "slow", calls: 2 });
+    expect(await run({ cargo: "slow", delay: 300 }, {})).toEqual({ used: "slow", calls: 2 });
+    expect(await run({ delay: 300 }, { cargo: "second", delay: 500 })).toEqual({ used: "second", calls: 2 });
+    expect(await run({ delay: 300, status: 402 }, {})).toEqual({ used: "refused", calls: 2 });
+    expect(await run({ status: 402 })).toEqual({ used: "refused", calls: 1 });
   });
   it("turns every kind of failure into a clear message", async () => {
     const ask = (address: string, ms = 2_000) => kindOf(askAi(mail("x"), { provider: "ollama", model: "m", address }, "plain", ms));

@@ -32,15 +32,15 @@ function whatNext(quote: Quote, result: QuoteResult): { text: string; to: string
 }
 
 export function Workspace({ quote, autoRead }: { quote: Quote; autoRead: boolean }) {
-  const { data, changeQuote, readEmail, readState, status, toast } = useApp();
+  const { data, changeQuote, readEmail, readState, toast } = useApp();
   const [active, setActive] = useState<DetailKey | null>(null);
   const [focusOn, setFocusOn] = useState<{ key: DetailKey } | null>(null);
   const result = useMemo(() => buildQuote(quote.details, quote.pricing, data.settings, data.pastJobs), [quote.details, quote.pricing, data.settings, data.pastJobs]);
 
   // A new email is read as soon as someone opens it.
-  const mustRead = autoRead && quote.reading === null && quote.status === "new" && status !== null && readState[quote.id] === undefined && quote.details.cargo === "";
+  const mustRead = autoRead && quote.reading === null && quote.status === "new" && readState[quote.id] === undefined && quote.details.cargo === "";
   useEffect(() => {
-    if (mustRead) void readEmail(quote.id);
+    if (mustRead) void readEmail(quote.id, true);
   }, [mustRead, quote.id, readEmail]);
 
   const { reading, details, email } = quote;

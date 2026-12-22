@@ -37,7 +37,7 @@ export default defineConfig({
     {
       // Team mode is decided when the app is built, so this needs its own build.
       command: `npx next build && ${start(TEAM)}`, url: TEAM,
-      env: { ...none, ...pretendAi, BUILD_FOLDER: ".next-team", NEXT_PUBLIC_SUPABASE_URL: SUPABASE, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "pretend-key" },
+      env: { ...none, ...pretendAi, AI_MODEL: "steady-model", BUILD_FOLDER: ".next-team", NEXT_PUBLIC_SUPABASE_URL: SUPABASE, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "pretend-key" },
     },
   ],
 });

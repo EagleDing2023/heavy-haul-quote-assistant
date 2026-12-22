@@ -2,7 +2,7 @@
 import { parseLength, parseWeight, plain, type Parsed } from "../measure.ts";
 import type { Email, Finding, Place, Reading } from "../types.ts";
 import type { Answer } from "./answer.ts";
-import { labelledSizes, type Kind } from "./labels.ts";
+import { labelledSizes, startsWithRating, type Kind } from "./labels.ts";
 import { textAimedAtAi } from "./trickCheck.ts";
 
 /** Simplifies text for comparing, and remembers where each character came from so the email can be highlighted. */
@@ -124,6 +124,7 @@ function checkMeasure(
   const notes: string[] = [];
   if (parsed.warning) notes.push(parsed.warning);
   const simpleSource = plain(source).toLowerCase();
+  if (kind === "weight" && startsWithRating(simpleSource.slice(simpleSource.indexOf(plain(written).toLowerCase().trim())))) notes.push("This is probably what the machine can do, not what it weighs. Ask the customer.");
   const unitShown = unit === "not stated" || besideIt !== null || UNIT_SIGNS[unit]?.test(plain(written).toLowerCase()) || UNIT_SIGNS[unit]?.test(simpleSource);
   if (!unitShown && !UNIT_SIGNS[unit]?.test(plain(email.body).toLowerCase())) notes.push(`The email does not give a unit. The AI assumed ${unit}.`);
   if (UNLABELLED_LIST.test(simpleSource) && !LABELS.test(simpleSource)) notes.push("The email does not say which size is which. This assumes length x width x height.");

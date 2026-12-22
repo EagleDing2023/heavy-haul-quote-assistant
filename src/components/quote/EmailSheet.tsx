@@ -1,6 +1,6 @@
 "use client";
 // The customer's email on white paper, with a yellow marker over every detail the AI copied.
-import { useApp } from "../AppProvider.tsx";
+import { RECORDED, useApp } from "../AppProvider.tsx";
 import { Button, day, Icon } from "../ui.tsx";
 import { DETAIL_NAMES, highlight, type DetailKey } from "../../lib/quotes.ts";
 import type { Quote } from "../../lib/types.ts";
@@ -49,7 +49,7 @@ export function EmailSheet({ quote, active, onActive }: { quote: Quote; active: 
           <>
             {reading && <p>Read by {reading.readBy}</p>}
             {state && "error" in state && <p className="flex gap-2 text-bad"><Icon name="alert" className="mt-1" />{state.error}</p>}
-            {(status?.ai.ready || state) && <Button look="quiet" onClick={() => void readEmail(quote.id)}>{reading ? "Read again" : "Try again"}</Button>}
+            {(status?.ai.ready || state) && <Button look="quiet" onClick={() => void readEmail(quote.id)}>{reading?.readBy === RECORDED ? "Read it live" : reading ? "Read again" : "Try again"}</Button>}
           </>
         )}
       </div>

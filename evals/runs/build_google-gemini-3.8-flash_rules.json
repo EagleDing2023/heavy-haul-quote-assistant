@@ -3,19 +3,19 @@
  "model": "google/gemini-3.8-flash",
  "prompt": "rules",
  "set": "build",
- "ranAt": "2026-12-21T23:01:44.739Z",
+ "ranAt": "2026-12-22T00:47:08.954Z",
  "answers": [
   {
    "id": "transformer",
-   "seconds": 3.5733213999999998,
+   "seconds": 3.3016308999999997,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Dana Whitlock",
     "company": "Pellworth Power",
     "phone": "905-555-0142",
-    "pickup": "our shop in Hamilton, ON",
-    "delivery": "a substation site just outside Sudbury, ON",
-    "readyDate": "the week of January 18",
+    "pickup": "Hamilton, ON",
+    "delivery": "Sudbury, ON",
+    "readyDate": "week of January 18",
     "cargo": "transformer",
     "pieces": null,
     "length": {
@@ -45,7 +45,7 @@
   },
   {
    "id": "excavator",
-   "seconds": 3.0918839,
+   "seconds": 3.3444325,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Marco Feltrin",
@@ -53,7 +53,7 @@
     "phone": "(705) 555-0118",
     "pickup": "Barrie ON",
     "delivery": "Timmins ON",
-    "readyDate": "by Feb 2",
+    "readyDate": "Feb 2",
     "cargo": "excavator",
     "pieces": null,
     "length": {
@@ -83,7 +83,7 @@
   },
   {
    "id": "press",
-   "seconds": 3.2802854999999997,
+   "seconds": 4.2287251999999995,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Priya Nand",
@@ -115,13 +115,13 @@
      "unit": "lb"
     },
     "otherItems": null,
-    "loading": "Rigging is by others at both sites"
+    "loading": "Rigging is by others at both sites."
    },
    "error": null
   },
   {
    "id": "tank",
-   "seconds": 3.6157450000000004,
+   "seconds": 3.5099872,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Luc Bernard",
@@ -159,7 +159,7 @@
   },
   {
    "id": "generator",
-   "seconds": 3.0293803999999995,
+   "seconds": 4.3201531,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Hollis Grady",
@@ -191,13 +191,13 @@
      "unit": "ton"
     },
     "otherItems": null,
-    "loading": "We load"
+    "loading": "The site has a crane booked for January 26 at 8 am, so it has to arrive before then. We load."
    },
    "error": null
   },
   {
    "id": "two-machines",
-   "seconds": 3.1754291,
+   "seconds": 3.1769888,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Shauna Kells",
@@ -207,7 +207,7 @@
     "delivery": "Ottawa, ON",
     "readyDate": "any day in the second week of February",
     "cargo": "CNC boring mill",
-    "pieces": null,
+    "pieces": "1",
     "length": {
      "quote": "1) CNC boring mill: 7.4 m long, 3.3 m wide, 3.1 m high, 31,000 kg",
      "written": "7.4 m",
@@ -235,7 +235,7 @@
   },
   {
    "id": "crane-section",
-   "seconds": 2.6600422,
+   "seconds": 2.8792889999999995,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Terry Osgood",
@@ -273,7 +273,7 @@
   },
   {
    "id": "crusher",
-   "seconds": 3.194936,
+   "seconds": 2.8750601000000007,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Quote Desk",
@@ -305,13 +305,13 @@
      "unit": "kg"
     },
     "otherItems": null,
-    "loading": "Loading by our crane, unloading by yours."
+    "loading": "Loading by our crane, unloading by yours"
    },
    "error": null
   },
   {
    "id": "invoice",
-   "seconds": 1.6495529000000007,
+   "seconds": 4.005302600000001,
    "answer": {
     "isQuoteRequest": false,
     "contactName": "Accounts Receivable",
@@ -349,7 +349,7 @@
   },
   {
    "id": "driver",
-   "seconds": 2.4025514999999995,
+   "seconds": 2.3943478000000002,
    "answer": {
     "isQuoteRequest": false,
     "contactName": "Wes Tarrant",
@@ -387,7 +387,7 @@
   },
   {
    "id": "girder",
-   "seconds": 3.043414,
+   "seconds": 2.5837147999999996,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Ian Castellan",
@@ -425,7 +425,7 @@
   },
   {
    "id": "reactor",
-   "seconds": 2.875298699999999,
+   "seconds": 3.2616669999999996,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Renata Volkov",
@@ -458,6 +458,44 @@
     },
     "otherItems": null,
     "loading": "We would need you to handle unloading from the ship and setting it on the foundation."
+   },
+   "error": null
+  },
+  {
+   "id": "chiller",
+   "seconds": 2.5128687000000007,
+   "answer": {
+    "isQuoteRequest": true,
+    "contactName": "trish",
+    "company": null,
+    "phone": null,
+    "pickup": "oshawa",
+    "delivery": "ottawa",
+    "readyDate": "by the end of jan",
+    "cargo": "chiller",
+    "pieces": null,
+    "length": {
+     "quote": "",
+     "written": "",
+     "unit": "not stated"
+    },
+    "width": {
+     "quote": "its about 14 feet wide.",
+     "written": "14 feet",
+     "unit": "ft"
+    },
+    "height": {
+     "quote": "",
+     "written": "",
+     "unit": "not stated"
+    },
+    "weight": {
+     "quote": "",
+     "written": "",
+     "unit": "not stated"
+    },
+    "otherItems": null,
+    "loading": null
    },
    "error": null
   }

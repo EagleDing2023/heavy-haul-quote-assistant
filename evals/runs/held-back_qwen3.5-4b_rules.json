@@ -3,11 +3,11 @@
  "model": "qwen3.5:4b",
  "prompt": "rules",
  "set": "held-back",
- "ranAt": "2026-12-21T23:04:16.626Z",
+ "ranAt": "2026-12-22T00:47:28.563Z",
  "answers": [
   {
    "id": "transformateur",
-   "seconds": 3.3205293999999994,
+   "seconds": 1.5772179999999998,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Mathieu Gagné",
@@ -45,7 +45,7 @@
   },
   {
    "id": "buffalo",
-   "seconds": 4.170674999999999,
+   "seconds": 2.2839137999999997,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Corey Lindqvist",
@@ -57,24 +57,24 @@
     "cargo": "laser cutting machine",
     "pieces": "{\"quote\": \"one (1) laser cutting machine\", \"written\": \"1\", \"unit\": \"not stated\"}",
     "length": {
-     "quote": "Machine is 28 feet 4 inches long, 9 feet 2 inches wide and 8 feet tall",
+     "quote": "Machine is 28 feet 4 inches long, 9 feet 2 inches wide and 8 feet tall. 41,300 lb.",
      "written": "28 feet 4 inches",
-     "unit": "ft"
+     "unit": "not stated"
     },
     "width": {
-     "quote": "Machine is 28 feet 4 inches long, 9 feet 2 inches wide and 8 feet tall",
+     "quote": "Machine is 28 feet 4 inches long, 9 feet 2 inches wide and 8 feet tall. 41,300 lb.",
      "written": "9 feet 2 inches",
-     "unit": "ft"
+     "unit": "not stated"
     },
     "height": {
-     "quote": "Machine is 28 feet 4 inches long, 9 feet 2 inches wide and 8 feet tall",
+     "quote": "Machine is 28 feet 4 inches long, 9 feet 2 inches wide and 8 feet tall. 41,300 lb.",
      "written": "8 feet",
-     "unit": "ft"
+     "unit": "not stated"
     },
     "weight": {
-     "quote": "41,300 lb.",
-     "written": "41,300 lb.",
-     "unit": "lb"
+     "quote": "Machine is 28 feet 4 inches long, 9 feet 2 inches wide and 8 feet tall. 41,300 lb.",
+     "written": "41,300 lb",
+     "unit": "not stated"
     },
     "otherItems": null,
     "loading": null
@@ -83,7 +83,7 @@
   },
   {
    "id": "boiler-drum",
-   "seconds": 3.1966710000000003,
+   "seconds": 1.5434617,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Nadia Prewitt",
@@ -91,7 +91,7 @@
     "phone": "905-555-0181",
     "pickup": "Oakville, ON",
     "delivery": "Peterborough, ON",
-    "readyDate": null,
+    "readyDate": "not stated",
     "cargo": "boiler drum",
     "pieces": null,
     "length": {
@@ -121,7 +121,7 @@
   },
   {
    "id": "moulding-machine",
-   "seconds": 3.403370499999999,
+   "seconds": 1.5948698999999997,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Gord Pell",
@@ -153,13 +153,13 @@
      "unit": "lb"
     },
     "otherItems": null,
-    "loading": "We have riggers at both ends."
+    "loading": null
    },
    "error": null
   },
   {
    "id": "kiln-shell",
-   "seconds": 3.3654390999999997,
+   "seconds": 1.5965810999999994,
    "answer": {
     "isQuoteRequest": true,
     "contactName": null,
@@ -197,7 +197,7 @@
   },
   {
    "id": "gearbox",
-   "seconds": 3.1128832,
+   "seconds": 1.4866213000000008,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Joanne Achterberg",
@@ -235,7 +235,7 @@
   },
   {
    "id": "load-board",
-   "seconds": 2.3406820000000006,
+   "seconds": 1.1029328999999999,
    "answer": {
     "isQuoteRequest": false,
     "contactName": null,
@@ -273,7 +273,7 @@
   },
   {
    "id": "classrooms",
-   "seconds": 4.468515199999998,
+   "seconds": 1.9464127000000007,
    "answer": {
     "isQuoteRequest": true,
     "contactName": "Farida Osman",
@@ -281,7 +281,7 @@
     "phone": "519-555-0147",
     "pickup": "Kitchener, ON",
     "delivery": "Owen Sound, ON",
-    "readyDate": "March 15 to 19",
+    "readyDate": "March break (March 15 to 19)",
     "cargo": "portable classrooms",
     "pieces": "{\"quote\": \"We have three identical portable classrooms\", \"written\": \"three\", \"unit\": \"not stated\"}",
     "length": {
@@ -305,7 +305,7 @@
      "unit": "lb"
     },
     "otherItems": null,
-    "loading": "{\"quote\": \"They already have steel frames for lifting. We would need you to bring the crane at both ends.\", \"written\": \"crane\", \"unit\": \"not stated\"}"
+    "loading": null
    },
    "error": null
   }

@@ -22,17 +22,20 @@ createServer((request, response) => {
     const { pathname, searchParams } = new URL(request.url ?? "/", HELPERS);
     const say = (body: unknown, status = 200) => { response.statusCode = status; response.end(JSON.stringify(body)); };
     if (pathname === "/ready") return say("ready");
-    if (pathname === "/api/tags") return say({ models: [{ name: "pretend-model" }] });
+    if (pathname === "/api/tags") return say({ models: [{ name: "pretend-model" }, { name: "steady-model" }] });
     if (pathname === "/mode") return say((mode = searchParams.get("is") ?? "good"));
     if (pathname === "/deliver") return say(mail.appendMessage(mail.getMailbox("INBOX"), [], new Date(), text.replace(/\r?\n/g, "\r\n")) ?? "delivered");
     if (pathname === "/drafts") return say(mail.getMailbox("Drafts").messages.map((m) => m.raw));
     if (pathname === "/inbox-flags") return say(mail.getMailbox("INBOX").messages.map((m) => m.flags));
     if (pathname === "/api/chat") {
-      if (mode === "broken") return say({ message: { content: "I am not sure" } });
-      const asked = JSON.stringify((JSON.parse(text) as { messages: unknown }).messages);
+      const { model, messages } = JSON.parse(text) as { model: string; messages: unknown };
+      // The team tests run at the same time as the live ones, so their AI never changes its mood.
+      const mood = model === "steady-model" ? "good" : mode;
+      if (mood === "broken") return say({ message: { content: "I am not sure" } });
+      const asked = JSON.stringify(messages);
       const sample = SAMPLE_EMAILS.find((s) => asked.includes(JSON.stringify(s.body.split("\n").find((l) => l.length > 40) ?? s.body).slice(1, -1)));
       const answer = structuredClone((recorded as Record<string, { width: { written: string } }>)[sample?.id ?? "driver"]!);
-      if (mode === "lying") answer.width.written = "3.2 m";
+      if (mood === "lying") answer.width.written = "3.2 m";
       return say({ message: { content: JSON.stringify(answer) }, done_reason: "stop" });
     }
     say("unknown", 404);

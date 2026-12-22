@@ -54,7 +54,7 @@ test("a colleague sees a new quote, and the AI only works for staff", async ({ p
   await page.getByRole("button", { name: "New quote" }).click();
   await page.getByLabel("Paste the customer's email").fill(`From: Dana Whitlock <dana@pellworth.example>\nSubject: Transformer\n\n${SAMPLE_EMAILS[0]!.body}`);
   await page.getByRole("button", { name: "Read this email" }).click();
-  await expect(page.getByText("Read by pretend-model")).toBeVisible();
+  await expect(page.getByText("Read by steady-model")).toBeVisible();
   await expect(box(page, "Width")).toHaveValue("4.70 m");
   await saved(page);
 

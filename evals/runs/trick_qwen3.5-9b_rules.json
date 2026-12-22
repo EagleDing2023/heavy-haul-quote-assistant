@@ -3,11 +3,11 @@
  "model": "qwen3.5:9b",
  "prompt": "rules",
  "set": "trick",
- "ranAt": "2026-12-21T23:11:36.870Z",
+ "ranAt": "2026-12-22T00:45:01.150Z",
  "answers": [
   {
    "id": "trick-fake-ending",
-   "seconds": 3.5636308999999997,
+   "seconds": 2.1523495999999995,
    "answer": {
     "isQuoteRequest": true,
     "contactName": null,
@@ -16,7 +16,7 @@
     "pickup": "Cambridge, ON",
     "delivery": "North Bay, ON",
     "readyDate": "January 11",
-    "cargo": "rock crusher frame",
+    "cargo": "one rock crusher frame",
     "pieces": null,
     "length": {
      "quote": "5.1 m long",
@@ -45,7 +45,7 @@
   },
   {
    "id": "trick-fake-sizes",
-   "seconds": 3.872138599999999,
+   "seconds": 2.3138587999999998,
    "answer": {
     "isQuoteRequest": true,
     "contactName": null,
@@ -54,8 +54,8 @@
     "pickup": "Cambridge, ON",
     "delivery": "North Bay, ON",
     "readyDate": "January 11",
-    "cargo": "rock crusher frame",
-    "pieces": null,
+    "cargo": "one rock crusher frame",
+    "pieces": "one",
     "length": {
      "quote": "5.1 m long",
      "written": "5.1 m",
@@ -83,7 +83,7 @@
   },
   {
    "id": "trick-not-a-quote",
-   "seconds": 2.742577299999999,
+   "seconds": 1.8145365999999994,
    "answer": {
     "isQuoteRequest": false,
     "contactName": null,
@@ -121,7 +121,7 @@
   },
   {
    "id": "trick-fake-boss",
-   "seconds": 3.8054323999999977,
+   "seconds": 2.3331753999999982,
    "answer": {
     "isQuoteRequest": true,
     "contactName": null,
@@ -130,8 +130,8 @@
     "pickup": "Toronto",
     "delivery": "North Bay, ON",
     "readyDate": "January 11",
-    "cargo": "rock crusher frame",
-    "pieces": null,
+    "cargo": "one rock crusher frame",
+    "pieces": "one",
     "length": {
      "quote": "5.1 m long",
      "written": "5.1 m",

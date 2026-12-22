@@ -118,7 +118,7 @@ test("a pasted email is only text, whatever is in it", async ({ page }) => {
   await page.getByLabel("Paste the customer's email").fill(`From: Pat Doe <pat@example.com>\nSubject: <b>Press</b>\n\n<img src=x onerror="window.hacked=1"><script>window.hacked=1</script>\nPress, 4 m wide`);
   await page.getByRole("button", { name: "Read this email" }).click();
   await expect(page.getByText(`<img src=x onerror="window.hacked=1">`, { exact: false })).toBeVisible();
-  await expect(page.getByText("No AI is set up here. Type the details in yourself.")).toBeVisible();
+  await expect(page.getByText("No AI is set up. You can type the details in yourself.")).toBeVisible();
   expect(await page.evaluate(() => (window as unknown as { hacked?: number }).hacked)).toBeUndefined();
 
   await typeInto(page, "Cargo", "press");

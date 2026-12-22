@@ -34,8 +34,19 @@ export function setupFromEnv(env: Record<string, string | undefined>): AiSetup |
   return { provider: "ollama", model, address: env.OLLAMA_ADDRESS?.trim() || undefined };
 }
 
-export async function askAi(email: Email, setup: AiSetup, prompt: PromptName, timeoutMs = 60_000): Promise<Answer> {
-  const text = setup.provider === "ollama" ? await askOllama(email, setup, prompt, timeoutMs) : await askOpenRouter(email, setup, prompt, timeoutMs);
+/** The online model sometimes thinks for 10 to 30 seconds about a tricky email, whatever it is told. A second request usually answers sooner. */
+const PATIENCE_MS = 6_000;
+
+export async function askAi(email: Email, setup: AiSetup, prompt: PromptName, timeoutMs = 60_000, patienceMs = PATIENCE_MS): Promise<Answer> {
+  // On this computer, asking twice would only make both slower.
+  if (setup.provider === "ollama") return understand(await askOllama(email, setup, prompt, timeoutMs));
+  const ask = async () => understand(await askOpenRouter(email, setup, prompt, timeoutMs));
+  const first = ask();
+  const quick = await Promise.race([first.then(() => true), new Promise<false>((done) => setTimeout(done, patienceMs, false))]);
+  return quick ? first : Promise.any([first, ask()]).catch(() => first);
+}
+
+function understand(text: string): Answer {
   let parsed: unknown;
   try {
     parsed = JSON.parse(text);
@@ -58,9 +69,7 @@ async function askOllama(email: Email, setup: AiSetup, prompt: PromptName, timeo
     // Temperature 0 and a fixed seed: the same email gives the same answer. The large context stops long emails being cut off.
     options: { temperature: 0, seed: 7, num_ctx: 16_384, num_predict: LONGEST_ANSWER },
   });
-  const { message, done_reason } = reply as { message?: { content?: string }; done_reason?: string };
-  if (done_reason === "length") throw new AiError("unreadable", "The AI's answer was too long. Try a shorter email.");
-  return message?.content ?? "";
+  return (reply as { message?: { content?: string } }).message?.content ?? "";
 }
 
 async function askOpenRouter(email: Email, setup: AiSetup, prompt: PromptName, timeoutMs: number): Promise<string> {
@@ -70,14 +79,12 @@ async function askOpenRouter(email: Email, setup: AiSetup, prompt: PromptName, t
     response_format: { type: "json_schema", json_schema: { name: "quote_request", strict: true, schema: ANSWER_JSON_SCHEMA } },
     temperature: 0,
     max_tokens: LONGEST_ANSWER,
-    // Copying words out of an email needs very little thinking, and thinking costs time and money.
+    // Copying words needs very little thinking, and thinking costs time and money.
     reasoning: { effort: "minimal" },
     // Only use companies that support strict answers and do not keep the emails.
     provider: { require_parameters: true, data_collection: "deny" },
   });
-  const choice = (reply as { choices?: { message?: { content?: string }; finish_reason?: string }[] }).choices?.[0];
-  if (choice?.finish_reason === "length") throw new AiError("unreadable", "The AI's answer was too long. Try a shorter email.");
-  return choice?.message?.content ?? "";
+  return (reply as { choices?: { message?: { content?: string } }[] }).choices?.[0]?.message?.content ?? "";
 }
 
 async function post(url: string, headers: Record<string, string>, timeoutMs: number, body: unknown): Promise<unknown> {

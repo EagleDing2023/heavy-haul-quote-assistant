@@ -32,7 +32,7 @@ export async function POST(request: Request) {
   if (!(await isStaff(request, TEAM))) return problem(401, "Sign in to use the AI.");
 
   try {
-    return Response.json(checkAnswer(email.data, await askAi(email.data, setup, "rules", 55_000), setup.model));
+    return Response.json(checkAnswer(email.data, await askAi(email.data, setup, "rules", 50_000), setup.model));
   } catch (error) {
     if (error instanceof AiError) return problem(error.kind === "slow" ? 504 : 502, error.message);
     return problem(500, "Something went wrong while reading the email. Try again.");
